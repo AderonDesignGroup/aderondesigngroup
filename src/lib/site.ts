@@ -1,0 +1,36 @@
+export const SITE = {
+  name: "ADERON Design Group",
+  shortName: "ADERON",
+  founder: "Tommy",
+  email: "aderindesigngroup@gmail.com",
+  phoneDisplay: "+1 913 291 5127",
+  phoneHref: "tel:+19132915127",
+  whatsappDisplay: "+1 913 291 5127",
+  serviceArea: "Serving Clients Across the United States.",
+  licensingNote:
+    "Project acceptance and professional services are subject to applicable state licensing and jurisdictional requirements.",
+} as const;
+
+export const WHATSAPP_MESSAGE =
+  "Hello ADERON Design Group, I would like to discuss an architectural or engineering project and request a quotation.";
+
+export const WHATSAPP_HREF = `https://wa.me/19132915127?text=${encodeURIComponent(WHATSAPP_MESSAGE)}`;
+export const EMAIL_HREF = `mailto:${SITE.email}`;
+
+export function pageMeta(opts: { title: string; description: string; path: string }) {
+  const title = `${opts.title} | ADERON Design Group`;
+  return {
+    meta: [
+      { title },
+      { name: "description", content: opts.description },
+      { property: "og:title", content: title },
+      { property: "og:description", content: opts.description },
+      { property: "og:type", content: "website" },
+      { property: "og:url", content: opts.path },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: title },
+      { name: "twitter:description", content: opts.description },
+    ],
+    links: [{ rel: "canonical", href: opts.path }],
+  };
+}
