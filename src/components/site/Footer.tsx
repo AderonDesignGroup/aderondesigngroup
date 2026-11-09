@@ -87,7 +87,7 @@ export function Footer() {
         </div>
       </div>
       <div className="border-t border-ink-border">
-        <div className="container-site flex flex-col gap-3 py-6 text-xs text-ink-muted md:flex-row md:items-center md:justify-between">
+        <div className="container-site flex flex-col gap-3 pb-24 pt-6 text-xs text-ink-muted md:flex-row md:items-center md:justify-between">
           <p>
             © {year} {SITE.name}. {SITE.licensingNote}
           </p>
