@@ -7,6 +7,11 @@ export type ServiceGroup = { title: string; items: { name: string; text: string 
 
 export type Service = {
   slug: "architectural-design" | "civil-engineering" | "structural-engineering" | "mep-engineering";
+  path:
+    | "/services/architectural-design"
+    | "/services/civil-engineering"
+    | "/services/structural-engineering"
+    | "/services/mep-engineering";
   code: string;
   title: string;
   short: string;
@@ -27,6 +32,7 @@ const LICENSE_NOTE =
 export const services: Service[] = [
   {
     slug: "architectural-design",
+    path: "/services/architectural-design",
     code: "A",
     title: "Architectural Design",
     short:
@@ -100,6 +106,7 @@ export const services: Service[] = [
   },
   {
     slug: "civil-engineering",
+    path: "/services/civil-engineering",
     code: "C",
     title: "Civil Engineering",
     short: "Site plans, grading and drainage documentation, utility layouts and site development drawing packages.",
@@ -158,6 +165,7 @@ export const services: Service[] = [
   },
   {
     slug: "structural-engineering",
+    path: "/services/structural-engineering",
     code: "S",
     title: "Structural Engineering",
     short:
@@ -230,6 +238,7 @@ export const services: Service[] = [
   },
   {
     slug: "mep-engineering",
+    path: "/services/mep-engineering",
     code: "M",
     title: "MEP Engineering",
     short: "Mechanical, electrical and plumbing layouts, schedules and system coordination for residential and commercial projects.",
