@@ -10,33 +10,92 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ServicesArchitecturalDesignRouteImport } from './routes/services.architectural-design'
+import { Route as ServicesCivilEngineeringRouteImport } from './routes/services.civil-engineering'
+import { Route as ServicesMepEngineeringRouteImport } from './routes/services.mep-engineering'
+import { Route as ServicesStructuralEngineeringRouteImport } from './routes/services.structural-engineering'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ServicesArchitecturalDesignRoute =
+  ServicesArchitecturalDesignRouteImport.update({
+    id: '/services/architectural-design',
+    path: '/services/architectural-design',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ServicesCivilEngineeringRoute =
+  ServicesCivilEngineeringRouteImport.update({
+    id: '/services/civil-engineering',
+    path: '/services/civil-engineering',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ServicesMepEngineeringRoute = ServicesMepEngineeringRouteImport.update({
+  id: '/services/mep-engineering',
+  path: '/services/mep-engineering',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServicesStructuralEngineeringRoute =
+  ServicesStructuralEngineeringRouteImport.update({
+    id: '/services/structural-engineering',
+    path: '/services/structural-engineering',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/services/architectural-design': typeof ServicesArchitecturalDesignRoute
+  '/services/civil-engineering': typeof ServicesCivilEngineeringRoute
+  '/services/mep-engineering': typeof ServicesMepEngineeringRoute
+  '/services/structural-engineering': typeof ServicesStructuralEngineeringRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/services/architectural-design': typeof ServicesArchitecturalDesignRoute
+  '/services/civil-engineering': typeof ServicesCivilEngineeringRoute
+  '/services/mep-engineering': typeof ServicesMepEngineeringRoute
+  '/services/structural-engineering': typeof ServicesStructuralEngineeringRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/services/architectural-design': typeof ServicesArchitecturalDesignRoute
+  '/services/civil-engineering': typeof ServicesCivilEngineeringRoute
+  '/services/mep-engineering': typeof ServicesMepEngineeringRoute
+  '/services/structural-engineering': typeof ServicesStructuralEngineeringRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/services/architectural-design'
+    | '/services/civil-engineering'
+    | '/services/mep-engineering'
+    | '/services/structural-engineering'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/services/architectural-design'
+    | '/services/civil-engineering'
+    | '/services/mep-engineering'
+    | '/services/structural-engineering'
+  id:
+    | '__root__'
+    | '/'
+    | '/services/architectural-design'
+    | '/services/civil-engineering'
+    | '/services/mep-engineering'
+    | '/services/structural-engineering'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ServicesArchitecturalDesignRoute: typeof ServicesArchitecturalDesignRoute
+  ServicesCivilEngineeringRoute: typeof ServicesCivilEngineeringRoute
+  ServicesMepEngineeringRoute: typeof ServicesMepEngineeringRoute
+  ServicesStructuralEngineeringRoute: typeof ServicesStructuralEngineeringRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +107,43 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/services/architectural-design': {
+      id: '/services/architectural-design'
+      path: '/services/architectural-design'
+      fullPath: '/services/architectural-design'
+      preLoaderRoute: typeof ServicesArchitecturalDesignRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/services/civil-engineering': {
+      id: '/services/civil-engineering'
+      path: '/services/civil-engineering'
+      fullPath: '/services/civil-engineering'
+      preLoaderRoute: typeof ServicesCivilEngineeringRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/services/mep-engineering': {
+      id: '/services/mep-engineering'
+      path: '/services/mep-engineering'
+      fullPath: '/services/mep-engineering'
+      preLoaderRoute: typeof ServicesMepEngineeringRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/services/structural-engineering': {
+      id: '/services/structural-engineering'
+      path: '/services/structural-engineering'
+      fullPath: '/services/structural-engineering'
+      preLoaderRoute: typeof ServicesStructuralEngineeringRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ServicesArchitecturalDesignRoute: ServicesArchitecturalDesignRoute,
+  ServicesCivilEngineeringRoute: ServicesCivilEngineeringRoute,
+  ServicesMepEngineeringRoute: ServicesMepEngineeringRoute,
+  ServicesStructuralEngineeringRoute: ServicesStructuralEngineeringRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
