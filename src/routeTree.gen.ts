@@ -10,14 +10,21 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ServicesIndexRouteImport } from './routes/services.index'
 import { Route as ServicesArchitecturalDesignRouteImport } from './routes/services.architectural-design'
 import { Route as ServicesCivilEngineeringRouteImport } from './routes/services.civil-engineering'
 import { Route as ServicesMepEngineeringRouteImport } from './routes/services.mep-engineering'
+import { Route as ServicesPermitDrawingsRouteImport } from './routes/services.permit-drawings'
 import { Route as ServicesStructuralEngineeringRouteImport } from './routes/services.structural-engineering'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServicesIndexRoute = ServicesIndexRouteImport.update({
+  id: '/services/',
+  path: '/services/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ServicesArchitecturalDesignRoute =
@@ -37,6 +44,11 @@ const ServicesMepEngineeringRoute = ServicesMepEngineeringRouteImport.update({
   path: '/services/mep-engineering',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ServicesPermitDrawingsRoute = ServicesPermitDrawingsRouteImport.update({
+  id: '/services/permit-drawings',
+  path: '/services/permit-drawings',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ServicesStructuralEngineeringRoute =
   ServicesStructuralEngineeringRouteImport.update({
     id: '/services/structural-engineering',
@@ -49,14 +61,18 @@ export interface FileRoutesByFullPath {
   '/services/architectural-design': typeof ServicesArchitecturalDesignRoute
   '/services/civil-engineering': typeof ServicesCivilEngineeringRoute
   '/services/mep-engineering': typeof ServicesMepEngineeringRoute
+  '/services/permit-drawings': typeof ServicesPermitDrawingsRoute
   '/services/structural-engineering': typeof ServicesStructuralEngineeringRoute
+  '/services/': typeof ServicesIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/services/architectural-design': typeof ServicesArchitecturalDesignRoute
   '/services/civil-engineering': typeof ServicesCivilEngineeringRoute
   '/services/mep-engineering': typeof ServicesMepEngineeringRoute
+  '/services/permit-drawings': typeof ServicesPermitDrawingsRoute
   '/services/structural-engineering': typeof ServicesStructuralEngineeringRoute
+  '/services': typeof ServicesIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -64,7 +80,9 @@ export interface FileRoutesById {
   '/services/architectural-design': typeof ServicesArchitecturalDesignRoute
   '/services/civil-engineering': typeof ServicesCivilEngineeringRoute
   '/services/mep-engineering': typeof ServicesMepEngineeringRoute
+  '/services/permit-drawings': typeof ServicesPermitDrawingsRoute
   '/services/structural-engineering': typeof ServicesStructuralEngineeringRoute
+  '/services/': typeof ServicesIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -73,21 +91,27 @@ export interface FileRouteTypes {
     | '/services/architectural-design'
     | '/services/civil-engineering'
     | '/services/mep-engineering'
+    | '/services/permit-drawings'
     | '/services/structural-engineering'
+    | '/services/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/services/architectural-design'
     | '/services/civil-engineering'
     | '/services/mep-engineering'
+    | '/services/permit-drawings'
     | '/services/structural-engineering'
+    | '/services'
   id:
     | '__root__'
     | '/'
     | '/services/architectural-design'
     | '/services/civil-engineering'
     | '/services/mep-engineering'
+    | '/services/permit-drawings'
     | '/services/structural-engineering'
+    | '/services/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -95,7 +119,9 @@ export interface RootRouteChildren {
   ServicesArchitecturalDesignRoute: typeof ServicesArchitecturalDesignRoute
   ServicesCivilEngineeringRoute: typeof ServicesCivilEngineeringRoute
   ServicesMepEngineeringRoute: typeof ServicesMepEngineeringRoute
+  ServicesPermitDrawingsRoute: typeof ServicesPermitDrawingsRoute
   ServicesStructuralEngineeringRoute: typeof ServicesStructuralEngineeringRoute
+  ServicesIndexRoute: typeof ServicesIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -105,6 +131,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/services/': {
+      id: '/services/'
+      path: '/services'
+      fullPath: '/services/'
+      preLoaderRoute: typeof ServicesIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/services/architectural-design': {
@@ -128,6 +161,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ServicesMepEngineeringRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/services/permit-drawings': {
+      id: '/services/permit-drawings'
+      path: '/services/permit-drawings'
+      fullPath: '/services/permit-drawings'
+      preLoaderRoute: typeof ServicesPermitDrawingsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/services/structural-engineering': {
       id: '/services/structural-engineering'
       path: '/services/structural-engineering'
@@ -143,7 +183,9 @@ const rootRouteChildren: RootRouteChildren = {
   ServicesArchitecturalDesignRoute: ServicesArchitecturalDesignRoute,
   ServicesCivilEngineeringRoute: ServicesCivilEngineeringRoute,
   ServicesMepEngineeringRoute: ServicesMepEngineeringRoute,
+  ServicesPermitDrawingsRoute: ServicesPermitDrawingsRoute,
   ServicesStructuralEngineeringRoute: ServicesStructuralEngineeringRoute,
+  ServicesIndexRoute: ServicesIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
