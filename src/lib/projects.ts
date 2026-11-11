@@ -1,3 +1,15 @@
+import pmDtArch from "@/assets/projects/permit-dt-arch.jpg.asset.json";
+import pmDtFrame from "@/assets/projects/permit-dt-frame.jpg.asset.json";
+import pmDtPt from "@/assets/projects/permit-dt-pt.jpg.asset.json";
+import pmDtStruct from "@/assets/projects/permit-dt-struct.jpg.asset.json";
+import pmPlElev1 from "@/assets/projects/permit-pl-elev1.jpg.asset.json";
+import pmPlElev2 from "@/assets/projects/permit-pl-elev2.jpg.asset.json";
+import pmPlFire from "@/assets/projects/permit-pl-fire.jpg.asset.json";
+import pmPlFloor from "@/assets/projects/permit-pl-floor.jpg.asset.json";
+import pmPlFound from "@/assets/projects/permit-pl-found.jpg.asset.json";
+import pmPlFrame from "@/assets/projects/permit-pl-frame.jpg.asset.json";
+import pmPlInt from "@/assets/projects/permit-pl-int.jpg.asset.json";
+import pmPlSect from "@/assets/projects/permit-pl-sect.jpg.asset.json";
 import carport3 from "@/assets/projects/carport-3.jpg.asset.json";
 import carport4 from "@/assets/projects/carport-4.jpg.asset.json";
 import carport5 from "@/assets/projects/carport-5.jpg.asset.json";
@@ -42,6 +54,8 @@ export type Drawing = {
   h: number;
   title: string;
   alt: string;
+  /** Sheet group shown as a tab on the project page. */
+  group?: string;
 };
 
 export type Project = {
@@ -60,15 +74,66 @@ export type Project = {
   drawings: Drawing[];
 };
 
-const d = (asset: { url: string }, w: number, h: number, title: string, alt: string): Drawing => ({
+const d = (asset: { url: string }, w: number, h: number, title: string, alt: string, group?: string): Drawing => ({
   src: asset.url,
   w,
   h,
   title,
   alt,
+  group,
 });
 
 export const projects: Project[] = [
+  {
+    slug: "two-story-single-family-permit-set",
+    title: "Two-Story Single-Family Home — Permit Drawing Set",
+    category: "Residential Permit Package",
+    sectors: ["Residential"],
+    disciplines: ["Architectural", "Structural"],
+    location: "Southern California",
+    summary:
+      "A 36-sheet permit package for a two-story production home: floor plans, elevations, interior elevations, foundation and framing plans, sections and construction details.",
+    overview: [
+      "A complete permit drawing set for a two-story, single-family detached home with a two-car garage, four bedrooms and alternate plan options. The package is organized into three sections — general notes, plans and details — so plan reviewers and builders can move through it in order.",
+      "The plans section covers alternate first and second floor plans, all four exterior elevations with a Spanish bungalow front, interior elevations, a post-tensioned slab foundation plan, roof and floor framing plans and building sections. The details section collects architectural details, structural details, typical framing and post-tension slab details.",
+    ],
+    scope: [
+      "Cover sheet, sheet index, code information and general notes",
+      "Alternate first and second floor plans with floor area calculations",
+      "Front, rear, left and right exterior elevations",
+      "Interior elevations for kitchen, baths and laundry",
+      "Post-tensioned slab foundation plan",
+      "Roof and floor framing plans",
+      "Building sections A and B",
+      "Architectural, structural, typical framing and post-tension details",
+    ],
+    deliverables: [
+      "General notes section (5 sheets)",
+      "Plans section (14 sheets)",
+      "Details section (17 sheets)",
+    ],
+    facts: [
+      { label: "Sheets", value: "36 across 3 sections" },
+      { label: "Living area", value: "≈ 2,299 sq ft + 2-car garage" },
+      { label: "Stories", value: "2" },
+      { label: "Foundation", value: "Post-tensioned slab" },
+    ],
+    cover: d(pmPlElev1, 1985, 1497, "Front & left elevations", "Front Spanish bungalow elevation and left elevation of a two-story home", "Elevations"),
+    drawings: [
+      d(pmPlFloor, 1984, 1498, "First & second floor plans", "First and second floor plans of a two-story single-family home", "Plans"),
+      d(pmPlElev1, 1985, 1497, "Front & left elevations", "Front Spanish bungalow elevation and left elevation of a two-story home", "Elevations"),
+      d(pmPlElev2, 1983, 1511, "Right, rear & patio elevations", "Right, rear and covered patio elevations", "Elevations"),
+      d(pmPlInt, 1985, 1504, "Interior elevations", "Interior elevations of kitchen, bathrooms and laundry", "Elevations"),
+      d(pmPlSect, 1121, 1116, "Building sections", "Building sections A and B through the two-story home", "Plans"),
+      d(pmPlFound, 1984, 1503, "Foundation plan", "Post-tensioned slab foundation plan with tendon layout", "Structural"),
+      d(pmPlFrame, 1985, 1520, "Framing plan", "Roof and floor framing plans", "Structural"),
+      d(pmPlFire, 1854, 1355, "Fire sprinkler layout", "Residential fire sprinkler layout plan", "Plans"),
+      d(pmDtArch, 1985, 1514, "Architectural details", "Sheet of architectural details including eaves, flashing and guardrails", "Details"),
+      d(pmDtStruct, 1978, 1514, "Structural details", "Sheet of structural connection details", "Details"),
+      d(pmDtFrame, 1980, 1513, "Typical framing details", "Typical framing cross section and framing elevation details", "Details"),
+      d(pmDtPt, 1985, 1520, "Post-tension slab details", "Post-tensioned slab foundation details", "Details"),
+    ],
+  },
   {
     slug: "multifamily-condominium-amenities",
     title: "Multifamily Condominium & Amenities Building",
