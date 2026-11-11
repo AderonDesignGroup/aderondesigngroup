@@ -120,9 +120,6 @@ function AboutPage() {
         <div className="container-site grid items-center gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
           <Reveal className="relative">
             <img src={founder.photo} alt={`Portrait of ${founder.name}, ${founder.role}`} width={800} height={1000} loading="lazy" className="aspect-[4/5] w-full max-w-md object-cover object-top" />
-            <span className="absolute bottom-3 left-3 bg-background/95 px-2 py-1 font-mono text-[0.62rem] uppercase tracking-[0.14em] text-muted-foreground">
-              Illustrative portrait — to be replaced with Tommy's photo
-            </span>
           </Reveal>
           <div>
             <SectionHeading eyebrow="Founder" title="Tommy" />

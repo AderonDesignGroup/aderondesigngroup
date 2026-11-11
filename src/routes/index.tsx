@@ -17,7 +17,6 @@ import { Reveal } from "@/components/site/Reveal";
 import { SectionHeading } from "@/components/site/SectionHeading";
 import { TeamCard } from "@/components/site/TeamCard";
 import { UsCoverageMap } from "@/components/site/UsCoverageMap";
-import { IllustrativeBadge } from "@/components/site/IllustrativeBadge";
 import { processSteps } from "@/lib/process";
 import { projects } from "@/lib/projects";
 import { getService } from "@/lib/services";
@@ -65,7 +64,7 @@ const strengths = [
 ];
 
 function Home() {
-  const featured = [projects[2], projects[0], projects[3]];
+  const featured = [projects[0], projects[3], projects[1]];
   return (
     <>
       {/* HERO */}
@@ -246,10 +245,6 @@ function Home() {
               </Reveal>
             ))}
           </div>
-          <p className="mt-6 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
-            <IllustrativeBadge /> Profiles marked this way use illustrative portraits pending approval of final team
-            photos.
-          </p>
         </div>
       </section>
 

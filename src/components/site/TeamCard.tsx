@@ -1,5 +1,4 @@
 import type { TeamMember } from "@/lib/team";
-import { IllustrativeBadge } from "./IllustrativeBadge";
 
 export function TeamCard({ member, compact = false }: { member: TeamMember; compact?: boolean }) {
   return (
@@ -16,7 +15,6 @@ export function TeamCard({ member, compact = false }: { member: TeamMember; comp
         <span className="absolute bottom-3 left-3 bg-ink px-2 py-1 font-mono text-[0.62rem] uppercase tracking-[0.14em] text-ink-foreground">
           {member.discipline}
         </span>
-        {member.illustrative && <IllustrativeBadge className="absolute right-3 top-3" />}
       </div>
       <div className="flex flex-1 flex-col p-5">
         <h3 className="text-lg font-bold text-foreground">{member.name}</h3>

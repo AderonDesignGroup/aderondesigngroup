@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, Info } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { PageHero } from "@/components/site/PageHero";
 import { Reveal } from "@/components/site/Reveal";
@@ -55,10 +55,6 @@ function TeamPage() {
             <h2 className="mt-3 text-5xl font-extrabold text-foreground sm:text-6xl">{founder.name}</h2>
             <p className="mt-3 text-xl font-semibold text-royal">{founder.role}</p>
             <p className="mt-6 text-base leading-relaxed text-muted-foreground sm:text-lg">{founder.bio}</p>
-            <p className="mt-6 flex gap-2 text-xs text-muted-foreground">
-              <Info className="h-4 w-4 shrink-0" aria-hidden="true" />
-              The portrait shown is illustrative and will be replaced with Tommy's photograph.
-            </p>
             <Button asChild className="mt-8">
               <Link to="/contact">
                 Contact Tommy's team <ArrowRight />
@@ -72,12 +68,6 @@ function TeamPage() {
       <section className="section-y surface-paper blueprint-grid">
         <div className="container-site">
           <SectionHeading eyebrow="Professional team" title="Specialists across every discipline." />
-          <p className="mt-5 flex max-w-3xl gap-3 border-l-2 border-royal bg-card p-4 text-sm leading-relaxed text-muted-foreground">
-            <Info className="mt-0.5 h-4 w-4 shrink-0 text-royal" aria-hidden="true" />
-            The profiles below are illustrative team profiles. Names, portraits and roles are shown for presentation
-            and will be confirmed or replaced with approved team members. No professional licenses or credentials are
-            implied.
-          </p>
           <div className="mt-12 grid grid-cols-1 gap-6 min-[480px]:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {team.map((m, i) => (
               <Reveal key={m.slug} delay={(i % 4) * 70}>
