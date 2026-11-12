@@ -12,7 +12,7 @@ export const ALLOWED_EXTENSIONS = ["pdf", "png", "jpg", "jpeg", "webp", "dwg", "
 
 export function fileExtension(name: string) {
   const m = /\.([a-z0-9]+)$/i.exec(name);
-  return m ? m[1].toLowerCase() : "";
+  return m?.[1]?.toLowerCase() ?? "";
 }
 
 export function isAllowedUpload(name: string, size: number) {

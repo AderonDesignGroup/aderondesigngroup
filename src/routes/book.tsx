@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState, type FormEvent } from "react";
+import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { queryOptions, useQueryClient, useSuspenseQuery } from "@tanstack/react-query";
@@ -34,11 +34,14 @@ function BookPage() {
   const { data } = useSuspenseQuery(availabilityQuery);
   const queryClient = useQueryClient();
   const book = useServerFn(bookConsultation);
-  const visitorTz = useMemo(() => {
+  // Render in the business time zone on the server, then switch to the visitor's own zone after hydration.
+  const [visitorTz, setVisitorTz] = useState<string>(data.timeZone);
+  useEffect(() => {
     try {
-      return Intl.DateTimeFormat().resolvedOptions().timeZone;
+      const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+      if (tz) setVisitorTz(tz);
     } catch {
-      return undefined;
+      /* keep business time zone */
     }
   }, []);
 
@@ -52,7 +55,7 @@ function BookPage() {
     return [...map.entries()].map(([key, slots]) => ({ key, slots }));
   }, [data.slots, visitorTz]);
 
-  const [dayKey, setDayKey] = useState<string | null>(days[0]?.key ?? null);
+  const [dayKey, setDayKey] = useState<string | null>(null);
   const [slot, setSlot] = useState<string | null>(null);
   const [errors, setErrors] = useState<Errors>({});
   const [status, setStatus] = useState<"idle" | "sending">("idle");
@@ -166,7 +169,7 @@ function BookPage() {
               <div className="min-w-0">
                 <div className="flex items-center justify-between gap-4">
                   <h2 className="text-xl font-bold text-foreground">1. Choose a day</h2>
-                  {visitorTz && <p className="text-xs text-muted-foreground">Times shown in {visitorTz.replace(/_/g, " ")}</p>}
+                  <p className="text-xs text-muted-foreground">Times shown in {visitorTz.replace(/_/g, " ")}</p>
                 </div>
                 <div role="listbox" aria-label="Available days" className="-mx-1 mt-4 flex snap-x gap-2 overflow-x-auto px-1 pb-2">
                   {days.map((d) => {

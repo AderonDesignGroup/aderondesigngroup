@@ -55,7 +55,7 @@ export type Drawing = {
   title: string;
   alt: string;
   /** Sheet group shown as a tab on the project page. */
-  group?: string;
+  group?: string | undefined;
 };
 
 export type Project = {

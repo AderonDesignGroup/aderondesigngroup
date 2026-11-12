@@ -15,11 +15,11 @@ export function Field({
 }: {
   id: string;
   label: string;
-  required?: boolean;
-  error?: string;
-  hint?: string;
+  required?: boolean | undefined;
+  error?: string | undefined;
+  hint?: string | undefined;
   children: ReactNode;
-  className?: string;
+  className?: string | undefined;
 }) {
   return (
     <div className={cn("min-w-0", className)}>
