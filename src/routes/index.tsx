@@ -64,7 +64,7 @@ const strengths = [
 ];
 
 function Home() {
-  const featured = [projects[0], projects[3], projects[1]];
+  const featured = [projects[0], projects[3], projects[1]].flatMap((p) => (p ? [p] : []));
   return (
     <>
       {/* HERO */}
@@ -239,7 +239,7 @@ function Home() {
             </Button>
           </div>
           <div className="mt-12 grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
-            {[founder, team[1], team[3], team[4]].map((m, i) => (
+            {[founder, team[1], team[3], team[4]].flatMap((m) => (m ? [m] : [])).map((m, i) => (
               <Reveal key={m.slug} delay={i * 70}>
                 <TeamCard member={m} compact />
               </Reveal>
