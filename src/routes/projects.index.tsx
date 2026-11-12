@@ -25,7 +25,7 @@ function ProjectsPage() {
   const filters = availableFilters();
   const [filter, setFilter] = useState<ProjectFilter>("All");
   const list = useMemo(() => projects.filter((p) => matchesFilter(p, filter)), [filter]);
-  const [spotlight, ...rest] = projects;
+  const spotlight = projects[0]!;
   const totalSheets = projects.reduce((n, p) => n + p.drawings.length, 0);
 
   return (
@@ -144,7 +144,7 @@ function ProjectsPage() {
             </div>
           </div>
           <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {(filter === "All" ? [spotlight, ...rest] : list).map((p) => (
+            {list.map((p) => (
               <ProjectCard key={p.slug} project={p} />
             ))}
           </div>

@@ -17,6 +17,10 @@ export const WHATSAPP_MESSAGE =
 export const WHATSAPP_HREF = `https://wa.me/19132915127?text=${encodeURIComponent(WHATSAPP_MESSAGE)}`;
 export const EMAIL_HREF = `mailto:${SITE.email}`;
 
+/** Published site origin, used for absolute social-preview URLs. */
+export const SITE_ORIGIN = "https://aderondesigngroup.lovable.app";
+export const OG_IMAGE = `${SITE_ORIGIN}/og-image.jpg`;
+
 export function pageMeta(opts: { title: string; description: string; path: string }) {
   const title = `${opts.title} | ADERON Design Group`;
   return {
@@ -26,11 +30,15 @@ export function pageMeta(opts: { title: string; description: string; path: strin
       { property: "og:title", content: title },
       { property: "og:description", content: opts.description },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: opts.path },
+      { property: "og:url", content: `${SITE_ORIGIN}${opts.path}` },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: title },
       { name: "twitter:description", content: opts.description },
+      { property: "og:image", content: OG_IMAGE },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
+      { name: "twitter:image", content: OG_IMAGE },
     ],
-    links: [{ rel: "canonical", href: opts.path }],
+    links: [{ rel: "canonical", href: `${SITE_ORIGIN}${opts.path}` }],
   };
 }

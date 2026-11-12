@@ -86,7 +86,7 @@ function TestimonialsPage() {
 function FeedbackForm() {
   const send = useServerFn(submitFeedback);
   const startedAt = useRef(Date.now());
-  const [errors, setErrors] = useState<Record<string, string>>({});
+  const [errors, setErrors] = useState<Partial<Record<string, string>>>({});
   const [status, setStatus] = useState<"idle" | "sending" | "done">("idle");
   const [serverError, setServerError] = useState<string | null>(null);
 
@@ -105,7 +105,7 @@ function FeedbackForm() {
       elapsedMs: Date.now() - startedAt.current,
     });
     if (!parsed.success) {
-      const errs: Record<string, string> = {};
+      const errs: Partial<Record<string, string>> = {};
       for (const i of parsed.error.issues) errs[String(i.path[0])] ??= i.message;
       setErrors(errs);
       return;
@@ -136,14 +136,14 @@ function FeedbackForm() {
       <div aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
         <input type="text" name="website" tabIndex={-1} autoComplete="off" />
       </div>
-      <Field id="fb-name" label="Name" required error={errors.fullName}>
-        <input id="fb-name" name="fullName" autoComplete="name" className={fieldCls} aria-invalid={!!errors.fullName || undefined} />
+      <Field id="fb-name" label="Name" required error={errors["fullName"]}>
+        <input id="fb-name" name="fullName" autoComplete="name" className={fieldCls} aria-invalid={!!errors["fullName"] || undefined} />
       </Field>
-      <Field id="fb-email" label="Email" required error={errors.email}>
-        <input id="fb-email" name="email" type="email" autoComplete="email" className={fieldCls} aria-invalid={!!errors.email || undefined} />
+      <Field id="fb-email" label="Email" required error={errors["email"]}>
+        <input id="fb-email" name="email" type="email" autoComplete="email" className={fieldCls} aria-invalid={!!errors["email"] || undefined} />
       </Field>
-      <Field id="fb-type" label="Client type" required error={errors.clientType}>
-        <select id="fb-type" name="clientType" defaultValue="" className={fieldCls} aria-invalid={!!errors.clientType || undefined}>
+      <Field id="fb-type" label="Client type" required error={errors["clientType"]}>
+        <select id="fb-type" name="clientType" defaultValue="" className={fieldCls} aria-invalid={!!errors["clientType"] || undefined}>
           <option value="" disabled>
             Select
           </option>
@@ -152,11 +152,11 @@ function FeedbackForm() {
           ))}
         </select>
       </Field>
-      <Field id="fb-project" label="Project type" error={errors.projectType}>
+      <Field id="fb-project" label="Project type" error={errors["projectType"]}>
         <input id="fb-project" name="projectType" className={fieldCls} />
       </Field>
-      <Field id="fb-message" label="Your feedback" required error={errors.message} className="sm:col-span-2">
-        <textarea id="fb-message" name="message" rows={5} maxLength={2000} className={fieldCls} aria-invalid={!!errors.message || undefined} />
+      <Field id="fb-message" label="Your feedback" required error={errors["message"]} className="sm:col-span-2">
+        <textarea id="fb-message" name="message" rows={5} maxLength={2000} className={fieldCls} aria-invalid={!!errors["message"] || undefined} />
       </Field>
       <label className="flex items-start gap-3 text-sm text-foreground sm:col-span-2">
         <input type="checkbox" name="permission" className="mt-0.5 h-5 w-5 shrink-0 accent-royal" />
