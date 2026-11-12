@@ -42,7 +42,7 @@ describe("booking slots", () => {
   const monday8amCentral = Date.UTC(2026, 2, 2, 14, 0);
 
   it("offers 30-minute slots from 9:00 to 16:30 Central on weekdays", () => {
-    const slots = candidateSlots(monday8amCentral - 24 * 3600_000 * 2, { ...BOOKING, horizonDays: 3 });
+    const slots = candidateSlots(monday8amCentral - 24 * 3600_000 * 2, { ...BOOKING, horizonDays: 5 });
     const tueStart = zonedTimeToUtc(2026, 3, 3, 9, 0, "America/Chicago");
     const tueLast = zonedTimeToUtc(2026, 3, 3, 16, 30, "America/Chicago");
     const tueEnd = zonedTimeToUtc(2026, 3, 3, 17, 0, "America/Chicago");
