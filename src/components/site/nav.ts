@@ -12,4 +12,5 @@ export const companyLinks = [
   { to: "/process", label: "Our Process" },
   { to: "/testimonials", label: "Client Experience" },
   { to: "/faq", label: "FAQ" },
+  { to: "/book", label: "Book a Consultation" },
 ] as const;
