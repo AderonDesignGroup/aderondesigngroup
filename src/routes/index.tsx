@@ -252,9 +252,9 @@ function Home() {
       <section className="section-y">
         <div className="container-site grid gap-12 lg:grid-cols-[1fr_1.2fr] lg:gap-20">
           <SectionHeading
-            eyebrow="Client Feedback"
+            eyebrow="Client Experience"
             title="What working with us looks like."
-            intro="We're collecting client-approved reviews. In the meantime, here's what every client can expect from an ADERON project."
+            intro="Every ADERON project follows the same standard — from the first conversation to final document delivery."
           />
           <div className="grid gap-4 sm:grid-cols-2">
             {[
@@ -269,7 +269,7 @@ function Home() {
               </div>
             ))}
             <Link to="/testimonials" className="text-sm font-semibold text-royal hover:underline sm:col-span-2">
-              Visit our testimonials page →
+              Read about the ADERON client experience →
             </Link>
           </div>
         </div>

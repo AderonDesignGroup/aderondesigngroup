@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
-import { ChevronDown, Mail, Menu, Phone, X } from "lucide-react";
+import { ChevronDown, Menu, Phone, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetClose, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
-import { EMAIL_HREF, SITE, WHATSAPP_HREF } from "@/lib/site";
+import { SITE, WHATSAPP_HREF } from "@/lib/site";
 import { cn } from "@/lib/utils";
 import { Logo } from "./Logo";
 import { WhatsAppIcon } from "./icons";
@@ -108,19 +108,6 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-40">
-      <div className="hidden surface-ink md:block">
-        <div className="container-site flex h-9 items-center justify-between text-xs">
-          <span className="text-ink-muted">{SITE.serviceArea}</span>
-          <div className="flex items-center gap-5">
-            <a href={EMAIL_HREF} className="flex items-center gap-1.5 text-ink-muted hover:text-ink-foreground">
-              <Mail className="h-3.5 w-3.5" aria-hidden="true" /> {SITE.email}
-            </a>
-            <a href={SITE.phoneHref} className="flex items-center gap-1.5 text-ink-muted hover:text-ink-foreground">
-              <Phone className="h-3.5 w-3.5" aria-hidden="true" /> {SITE.phoneDisplay}
-            </a>
-          </div>
-        </div>
-      </div>
       <div
         className={cn(
           "border-b bg-background/95 backdrop-blur transition-shadow",

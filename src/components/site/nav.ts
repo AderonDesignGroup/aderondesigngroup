@@ -10,6 +10,6 @@ export const companyLinks = [
   { to: "/about", label: "About Us" },
   { to: "/team", label: "Our Team" },
   { to: "/process", label: "Our Process" },
-  { to: "/testimonials", label: "Testimonials" },
+  { to: "/testimonials", label: "Client Experience" },
   { to: "/faq", label: "FAQ" },
 ] as const;
