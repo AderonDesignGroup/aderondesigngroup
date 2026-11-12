@@ -163,7 +163,7 @@ function ProjectPage() {
             </div>
           </div>
 
-          <aside className="lg:sticky lg:top-32 lg:self-start">
+          <aside className="lg:sticky lg:top-28 lg:self-start">
             <div className="border border-border bg-paper">
               <h2 className="border-b border-border px-5 py-4 eyebrow text-royal">Project data</h2>
               <dl className="divide-y divide-border">
