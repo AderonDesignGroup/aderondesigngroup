@@ -1,7 +1,7 @@
 import { useRef, useState, type FormEvent } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
-import { CheckCircle2, Loader2, Quote } from "lucide-react";
+import { CheckCircle2, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Field, fieldCls } from "@/components/site/form-fields";
 import { PageHero } from "@/components/site/PageHero";
@@ -10,7 +10,6 @@ import { SectionHeading } from "@/components/site/SectionHeading";
 import { submitFeedback } from "@/lib/inquiry.functions";
 import { CLIENT_TYPES, feedbackSchema } from "@/lib/inquiry.schema";
 import { pageMeta } from "@/lib/site";
-import { demoTestimonials } from "@/lib/testimonials";
 
 export const Route = createFileRoute("/testimonials")({
   head: () =>
@@ -23,13 +22,22 @@ export const Route = createFileRoute("/testimonials")({
   component: TestimonialsPage,
 });
 
+const experience: [string, string][] = [
+  ["Clear project scope", "A written quotation that sets out the sheets, disciplines and deliverables included before any work begins."],
+  ["Organized communication", "One point of contact who knows your project, with regular updates and prompt answers to your questions."],
+  ["Coordinated drawing preparation", "Architectural, structural and MEP sheets checked against each other so the set tells one consistent story."],
+  ["Attention to technical details", "Dimensions, notes, schedules and details reviewed for clarity, so builders and reviewers can follow the intent."],
+  ["Professional document delivery", "Organized, print-ready PDF sets with consistent title blocks, sheet numbering and drawing standards."],
+  ["Revision support within scope", "Plan-review comments and agreed revisions addressed promptly, within the scope set out in your quotation."],
+];
+
 function TestimonialsPage() {
   return (
     <>
       <PageHero
         eyebrow="Testimonials"
         title="What Our Clients Say."
-        intro="We publish only genuine, client-approved feedback. The cards below show how reviews will appear once clients share them."
+        intro="Clear scope, organized communication and coordinated drawings — the standard every ADERON client can expect."
         crumbs={[{ label: "Testimonials" }]}
       >
         <Button asChild variant="hero" size="lg">
@@ -39,26 +47,23 @@ function TestimonialsPage() {
 
       <section className="section-y surface-paper blueprint-grid">
         <div className="container-site">
-          <div className="flex flex-wrap items-center gap-3">
-            <span className="rounded-sm border border-royal bg-card px-2.5 py-1 font-mono text-[0.7rem] uppercase tracking-[0.14em] text-royal">
-              Demonstration layout
-            </span>
-            <p className="text-sm text-muted-foreground">These are sample cards, not real client reviews.</p>
-          </div>
-          <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {demoTestimonials.map((t, i) => (
-              <Reveal key={i} delay={(i % 3) * 80} as="figure" className="flex h-full flex-col border border-dashed border-border bg-card p-7">
-                <Quote className="h-7 w-7 text-royal/40" aria-hidden="true" />
-                <blockquote className="mt-4 flex-1 text-[0.95rem] italic leading-relaxed text-muted-foreground">
-                  {t.text}
-                </blockquote>
-                <figcaption className="mt-6 border-t border-border pt-4">
-                  <p className="font-semibold text-foreground">Sample — {t.clientType}</p>
-                  <p className="text-sm text-royal">{t.projectType}</p>
-                </figcaption>
+          <SectionHeading
+            eyebrow="What to expect"
+            title="The ADERON Client Experience"
+            intro="Whether you're a homeowner planning a renovation or a contractor preparing a permit submission, every project follows the same standard."
+          />
+          <ol className="mt-12 grid gap-px overflow-hidden border border-border bg-border sm:grid-cols-2 lg:grid-cols-3">
+            {experience.map(([title, text], i) => (
+              <Reveal key={title} as="li" delay={(i % 3) * 70} className="flex flex-col bg-card p-7 sm:p-8">
+                <span className="font-mono text-xs text-royal">{String(i + 1).padStart(2, "0")}</span>
+                <h3 className="mt-4 text-lg font-bold text-foreground">{title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{text}</p>
               </Reveal>
             ))}
-          </div>
+          </ol>
+          <p className="mt-8 max-w-2xl text-sm text-muted-foreground">
+            We publish only authentic, client-approved feedback. Reviews will appear here as clients share them.
+          </p>
         </div>
       </section>
 
