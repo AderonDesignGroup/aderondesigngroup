@@ -6,6 +6,7 @@ import { CtaBand } from "@/components/site/CtaBand";
 import { DrawingGallery } from "@/components/site/DrawingViewer";
 import { ProjectCard } from "@/components/site/ProjectCard";
 import { getProject, projects } from "@/lib/projects";
+import { OG_IMAGE, SITE_ORIGIN } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/projects/$slug")({
@@ -25,10 +26,12 @@ export const Route = createFileRoute("/projects/$slug")({
         { property: "og:title", content: title },
         { property: "og:description", content: p.summary },
         { property: "og:type", content: "article" },
-        { property: "og:url", content: `/projects/${params.slug}` },
+        { property: "og:url", content: `${SITE_ORIGIN}/projects/${params.slug}` },
+        { property: "og:image", content: OG_IMAGE },
+        { name: "twitter:image", content: OG_IMAGE },
         { name: "twitter:card", content: "summary_large_image" },
       ],
-      links: [{ rel: "canonical", href: `/projects/${params.slug}` }],
+      links: [{ rel: "canonical", href: `${SITE_ORIGIN}/projects/${params.slug}` }],
     };
   },
   component: ProjectPage,
