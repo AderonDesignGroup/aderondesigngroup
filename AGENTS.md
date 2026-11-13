@@ -28,3 +28,12 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Site content (projects, services, team, process, FAQ) lives as typed data in `src/lib/*.ts`; pages render from it — edit data, not page markup, to change content.
+- Public form writes (inquiries, feedback) go through `src/lib/inquiry.functions.ts` server functions using the admin client loaded inside handlers; tables have RLS with no public policies, so the browser never writes directly.
+- Inquiry uploads use a server-issued signed upload URL into the private `project-uploads` bucket; validation rules live in `src/lib/inquiry.schema.ts`, shared by browser and server.
+- Consultation booking reads free/busy and creates events with Meet links on the owner's Google Calendar via the connector gateway (`src/lib/booking.functions.ts`); slot rules live in `src/lib/booking.ts` and the server re-checks availability before booking.
+- Absolute URLs (canonical, og:image, sitemap) use `SITE_ORIGIN` in `src/lib/site.ts`; update it when a custom domain is connected.
+- Portfolio drawings are pre-cropped images (title blocks, seals, client details removed) served as lovable-assets pointers; never publish raw uploaded PDFs.
