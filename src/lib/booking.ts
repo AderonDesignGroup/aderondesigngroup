@@ -1,5 +1,15 @@
+export type BookingRules = {
+  timeZone: string;
+  days: readonly number[];
+  startHour: number;
+  endHour: number;
+  slotMinutes: number;
+  minNoticeHours: number;
+  horizonDays: number;
+};
+
 /** Consultation booking rules (shared by server and browser). */
-export const BOOKING = {
+export const BOOKING: BookingRules = {
   /** Business time zone used for working hours. */
   timeZone: "America/Chicago",
   /** Working days: 1 = Monday … 5 = Friday. */
@@ -11,7 +21,7 @@ export const BOOKING = {
   minNoticeHours: 12,
   /** How far ahead visitors can book. */
   horizonDays: 21,
-} as const;
+};
 
 /** Offset in ms of `tz` relative to UTC at the given instant. */
 function tzOffsetMs(instant: number, tz: string) {
@@ -53,13 +63,13 @@ function zonedYmdDow(instant: number, tz: string) {
 }
 
 /** All candidate slot start times (UTC ms) within working hours, before removing busy times. */
-export function candidateSlots(now: number, rules = BOOKING): number[] {
+export function candidateSlots(now: number, rules: BookingRules = BOOKING): number[] {
   const out: number[] = [];
   const earliest = now + rules.minNoticeHours * 3600_000;
   const latest = now + rules.horizonDays * 86400_000;
   for (let i = 0; i <= rules.horizonDays; i++) {
     const { y, m, d, dow } = zonedYmdDow(now + i * 86400_000, rules.timeZone);
-    if (!(rules.days as readonly number[]).includes(dow)) continue;
+    if (!rules.days.includes(dow)) continue;
     for (let mins = rules.startHour * 60; mins + rules.slotMinutes <= rules.endHour * 60; mins += rules.slotMinutes) {
       const ts = zonedTimeToUtc(y, m, d, Math.floor(mins / 60), mins % 60, rules.timeZone);
       if (ts >= earliest && ts <= latest && !out.includes(ts)) out.push(ts);
@@ -71,7 +81,7 @@ export function candidateSlots(now: number, rules = BOOKING): number[] {
 export type Busy = { start: number; end: number };
 
 /** Removes slots that overlap any busy interval. */
-export function freeSlots(candidates: number[], busy: Busy[], slotMinutes: number = BOOKING.slotMinutes) {
+export function freeSlots(candidates: number[], busy: Busy[], slotMinutes = BOOKING.slotMinutes) {
   const len = slotMinutes * 60_000;
   return candidates.filter((s) => !busy.some((b) => s < b.end && s + len > b.start));
 }
