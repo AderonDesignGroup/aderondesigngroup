@@ -4,7 +4,36 @@ import { Button } from "@/components/ui/button";
 import { InquiryForm } from "@/components/site/InquiryForm";
 import { PageHero } from "@/components/site/PageHero";
 import { WhatsAppIcon } from "@/components/site/icons";
+import { SectionHeading } from "@/components/site/SectionHeading";
+import { ALLOWED_EXTENSIONS, MAX_UPLOAD_BYTES } from "@/lib/inquiry.schema";
 import { EMAIL_HREF, SITE, WHATSAPP_HREF, pageMeta } from "@/lib/site";
+
+const nextSteps = [
+  {
+    t: "You send your project details",
+    d: "Submit the form with your location, client type, the service you need and a short description. Attach drawings if you have them.",
+  },
+  {
+    t: "We review the information",
+    d: "We read your description and any files to understand the scope, the disciplines involved and what your jurisdiction may require.",
+  },
+  {
+    t: "We follow up with questions",
+    d: "If anything is unclear — site conditions, existing drawings, plan-review comments — we contact you by email or phone before quoting.",
+  },
+  {
+    t: "You receive a scoped quotation",
+    d: "A written quotation lists the sheets, disciplines and deliverables included, so you know exactly what you'll receive before work begins.",
+  },
+];
+
+const uploadExamples = [
+  "Existing floor plans, elevations or as-built drawings",
+  "Survey, site plan or plot plan",
+  "Sketches, markups or reference photos",
+  "Plan-review comment letters",
+  "Previous permit sets or engineering letters",
+];
 
 export const Route = createFileRoute("/contact")({
   head: () =>
@@ -92,6 +121,62 @@ function ContactPage() {
               Fields marked <span className="text-royal">*</span> are required.
             </p>
             <InquiryForm />
+          </div>
+        </div>
+      </section>
+
+      <section className="section-y surface-paper">
+        <div className="container-site">
+          <SectionHeading
+            eyebrow="What happens next"
+            title="From inquiry to quotation."
+            intro="Every inquiry is reviewed by our team. Here's what to expect after you submit."
+          />
+          <ol className="mt-12 grid gap-px overflow-hidden border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
+            {nextSteps.map((step, i) => (
+              <li key={step.t} className="bg-card p-6 sm:p-7">
+                <span className="font-mono text-xs text-royal">{String(i + 1).padStart(2, "0")}</span>
+                <h3 className="mt-4 font-bold text-foreground">{step.t}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{step.d}</p>
+              </li>
+            ))}
+          </ol>
+
+          <div className="mt-12 grid gap-6 lg:grid-cols-2">
+            <div className="border border-border bg-card p-6 sm:p-8">
+              <h3 className="text-lg font-bold text-foreground">Documents you can upload</h3>
+              <ul className="mt-4 space-y-2 text-sm text-muted-foreground">
+                {uploadExamples.map((u) => (
+                  <li key={u} className="flex gap-2.5">
+                    <span className="mt-2 h-1 w-1 shrink-0 bg-royal" aria-hidden="true" />
+                    {u}
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-5 font-mono text-xs uppercase tracking-[0.1em] text-muted-foreground">
+                {ALLOWED_EXTENSIONS.map((e) => e.toUpperCase()).join(" · ")} — up to {MAX_UPLOAD_BYTES / 1024 / 1024} MB
+              </p>
+              <p className="mt-3 text-xs text-muted-foreground">
+                Files are stored privately and used only to review your project. Larger sets can be sent after we reply.
+              </p>
+            </div>
+            <div className="border border-border bg-card p-6 sm:p-8">
+              <h3 className="text-lg font-bold text-foreground">Rather discuss it first?</h3>
+              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                Book a free 30-minute video consultation from the times shown on our calendar, or reach us directly by
+                phone, WhatsApp or email.
+              </p>
+              <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+                <Button asChild>
+                  <Link to="/book">Book a Consultation</Link>
+                </Button>
+                <Button asChild variant="outline">
+                  <a href={WHATSAPP_HREF} target="_blank" rel="noopener noreferrer">
+                    <WhatsAppIcon className="h-4 w-4" /> Message on WhatsApp
+                  </a>
+                </Button>
+              </div>
+            </div>
           </div>
         </div>
       </section>
