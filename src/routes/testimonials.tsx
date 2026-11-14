@@ -7,9 +7,11 @@ import { Field, fieldCls } from "@/components/site/form-fields";
 import { PageHero } from "@/components/site/PageHero";
 import { Reveal } from "@/components/site/Reveal";
 import { SectionHeading } from "@/components/site/SectionHeading";
+import { SampleNotice, TestimonialGrid } from "@/components/site/Testimonials";
 import { submitFeedback } from "@/lib/inquiry.functions";
 import { CLIENT_TYPES, feedbackSchema } from "@/lib/inquiry.schema";
 import { pageMeta } from "@/lib/site";
+import { testimonials } from "@/lib/testimonials";
 
 export const Route = createFileRoute("/testimonials")({
   head: () =>
@@ -37,13 +39,23 @@ function TestimonialsPage() {
       <PageHero
         eyebrow="Testimonials"
         title="What Our Clients Say."
-        intro="Clear scope, organized communication and coordinated drawings — the standard every ADERON client can expect."
+        intro="Clear scope, organized communication and coordinated drawings — the experience we aim to give every homeowner, builder, contractor, architect and developer."
         crumbs={[{ label: "Testimonials" }]}
       >
         <Button asChild variant="hero" size="lg">
           <a href="#share">Share Your Experience</a>
         </Button>
       </PageHero>
+
+      <section className="section-y">
+        <div className="container-site">
+          <SectionHeading eyebrow="Client feedback" title="How clients describe working with us." />
+          <SampleNotice className="mt-8" />
+          <div className="mt-8">
+            <TestimonialGrid items={testimonials} />
+          </div>
+        </div>
+      </section>
 
       <section className="section-y surface-paper blueprint-grid">
         <div className="container-site">
@@ -62,7 +74,7 @@ function TestimonialsPage() {
             ))}
           </ol>
           <p className="mt-8 max-w-2xl text-sm text-muted-foreground">
-            We publish only authentic, client-approved feedback. Reviews will appear here as clients share them.
+            Approved feedback from real clients will replace the sample testimonials above as it is received.
           </p>
         </div>
       </section>

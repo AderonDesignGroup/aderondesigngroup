@@ -136,7 +136,7 @@ function Home() {
           className="absolute inset-0 -z-20 h-full w-full object-cover object-[70%_center]"
         />
         <div className="absolute inset-0 -z-10 hero-scrim" />
-        <div className="container-site flex min-h-[calc(100svh-4.5rem)] flex-col justify-center py-20 md:min-h-[44rem] lg:min-h-[48rem]">
+        <div className="container-site flex min-h-[calc(100svh-12rem)] flex-col justify-center py-16 sm:py-20 md:min-h-[40rem] lg:min-h-[44rem]">
           <div className="max-w-3xl animate-reveal">
             <div className="mb-6 flex items-center gap-3">
               <span className="dim-line w-12 text-royal-bright animate-draw" />
