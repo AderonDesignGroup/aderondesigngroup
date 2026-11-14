@@ -50,6 +50,33 @@ async function computeFreeSlots(now: number) {
   return freeSlots(candidates, busy);
 }
 
+async function lostBookingRace(eventId: string, created: string | undefined, start: number, end: number) {
+  try {
+    const qs = new URLSearchParams({
+      timeMin: new Date(start).toISOString(),
+      timeMax: new Date(end).toISOString(),
+      singleEvents: "true",
+      maxResults: "50",
+    });
+    const res = await fetch(`${GATEWAY_URL}/calendars/primary/events?${qs}`, { headers: gatewayHeaders() });
+    if (!res.ok) return false;
+    const data = (await res.json()) as {
+      items?: { id?: string; status?: string; transparency?: string; created?: string }[];
+    };
+    const ours = created ? Date.parse(created) : Date.now();
+    return (data.items ?? []).some(
+      (e) =>
+        e.id !== eventId &&
+        e.status !== "cancelled" &&
+        e.transparency !== "transparent" &&
+        (e.created ? Date.parse(e.created) <= ours : true),
+    );
+  } catch (err) {
+    console.error("Booking race check failed", err);
+    return false;
+  }
+}
+
 export const getAvailability = createServerFn({ method: "GET" }).handler(async () => {
   try {
     const slots = await computeFreeSlots(Date.now());
@@ -126,9 +153,21 @@ export const bookConsultation = createServerFn({ method: "POST" })
       throw new Error("We couldn't create the booking. Please try again or contact us directly.");
     }
     const event = (await res.json()) as {
+      id?: string;
+      created?: string;
       hangoutLink?: string;
       conferenceData?: { entryPoints?: { entryPointType?: string; uri?: string }[] };
     };
+    // Guard against two visitors booking the same slot at the same moment:
+    // if another busy event overlapping this slot was created first, withdraw ours.
+    if (event.id && (await lostBookingRace(event.id, event.created, start, end))) {
+      await fetch(`${GATEWAY_URL}/calendars/primary/events/${encodeURIComponent(event.id)}?sendUpdates=all`, {
+        method: "DELETE",
+        headers: gatewayHeaders(),
+      }).catch((err) => console.error("Failed to withdraw duplicate booking", err));
+      return { ok: false as const, reason: "That time was just booked. Please pick another slot." };
+    }
+
     const meetLink =
       event.hangoutLink ?? event.conferenceData?.entryPoints?.find((e) => e.entryPointType === "video")?.uri ?? null;
     return { ok: true as const, start: new Date(start).toISOString(), end: new Date(end).toISOString(), meetLink };
