@@ -5,6 +5,7 @@ import { projects } from "@/lib/projects";
 import type { Service } from "@/lib/services";
 import { CtaBand } from "./CtaBand";
 import { FaqList } from "./FaqList";
+import { LicensedReview } from "./LicensedReview";
 import { PageHero } from "./PageHero";
 import { ProjectCard } from "./ProjectCard";
 import { Reveal } from "./Reveal";
@@ -115,6 +116,19 @@ export function ServiceTemplate({ service }: { service: Service }) {
               </li>
             ))}
           </ol>
+        </div>
+      </section>
+
+      <section className="section-y surface-ink relative isolate overflow-hidden">
+        <div className="absolute inset-0 -z-10 blueprint-grid-ink" />
+        <div className="container-site">
+          <SectionHeading
+            tone="dark"
+            eyebrow="Licensed review & stamping"
+            title="When your drawings need a seal."
+            intro="Requirements differ by state and jurisdiction. We confirm what applies to your project before work begins."
+          />
+          <LicensedReview tone="dark" className="mt-10" />
         </div>
       </section>
 

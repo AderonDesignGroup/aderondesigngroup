@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { PageHero } from "@/components/site/PageHero";
+import { LicensedReview } from "@/components/site/LicensedReview";
 import { Reveal } from "@/components/site/Reveal";
 import { SectionHeading } from "@/components/site/SectionHeading";
 import { TeamCard } from "@/components/site/TeamCard";
@@ -75,6 +76,22 @@ function TeamPage() {
               </Reveal>
             ))}
           </div>
+          <p className="mt-10 max-w-3xl border-t border-border pt-5 text-xs leading-relaxed text-muted-foreground">
+            Team profiles are being finalized. Apart from our founder, names and portraits are representative and will be
+            updated as team members are confirmed.
+          </p>
+        </div>
+      </section>
+
+      {/* Qualifications */}
+      <section className="section-y">
+        <div className="container-site">
+          <SectionHeading
+            eyebrow="Qualifications & licensed review"
+            title="How sealed and stamped work is handled."
+            intro="Many projects need drawings reviewed and sealed by a licensed professional. Here's how we approach it — confirmed qualifications of the professionals involved will be listed here once verified."
+          />
+          <LicensedReview className="mt-10" />
         </div>
       </section>
 
