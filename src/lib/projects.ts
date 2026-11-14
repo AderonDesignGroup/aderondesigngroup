@@ -66,6 +66,8 @@ export type Project = {
   disciplines: Discipline[];
   location?: string;
   summary: string;
+  /** The challenge or objective the drawing set addresses. */
+  objective: string;
   overview: string[];
   scope: string[];
   deliverables: string[];
@@ -93,6 +95,8 @@ export const projects: Project[] = [
     location: "Southern California",
     summary:
       "A 36-sheet permit package for a two-story production home: floor plans, elevations, interior elevations, foundation and framing plans, sections and construction details.",
+    objective:
+      "Organize a large, multi-option production-home design into a permit package a plan reviewer can follow in order — with alternate plans, a post-tensioned slab foundation and the structural details builders need on site.",
     overview: [
       "A complete permit drawing set for a two-story, single-family detached home with a two-car garage, four bedrooms and alternate plan options. The package is organized into three sections — general notes, plans and details — so plan reviewers and builders can move through it in order.",
       "The plans section covers alternate first and second floor plans, all four exterior elevations with a Spanish bungalow front, interior elevations, a post-tensioned slab foundation plan, roof and floor framing plans and building sections. The details section collects architectural details, structural details, typical framing and post-tension slab details.",
@@ -143,6 +147,8 @@ export const projects: Project[] = [
     location: "New Jersey",
     summary:
       "A 20-sheet architectural set for a four-story condominium building with ground-floor restaurants, event rooms and an owner lounge.",
+    objective:
+      "Document a mixed residential and amenity building so that unit layouts, shared ground-floor spaces, sections and elevations read as one consistent architectural set.",
     overview: [
       "This architectural package documents a long-bar, four-story condominium building with residential units on the upper floors and shared amenities at ground level — two restaurants, two event rooms and an owner lounge for movies and gaming.",
       "The set moves from the site plan through each floor plan, the roof plan, building sections and full elevations, and finishes with enlarged amenity plans, unit layouts, door and window schedules and stair details.",
@@ -187,6 +193,8 @@ export const projects: Project[] = [
     location: "Dallas, Texas",
     summary:
       "Permit drawing set for a freestanding steel carport with HSS posts, perimeter beams, C-purlins and a 26 ga R-panel roof.",
+    objective:
+      "Prepare a clear structural drawing set for a freestanding steel carport application, defining the framing, footings and every welded connection from client-provided information.",
     overview: [
       "A residential carport drawing set prepared for a building permit application, based on client-provided information. The open canopy uses HSS steel posts and perimeter beams, 8″ C-purlins at 3′-6″ on center and a 26 gauge R-panel roof sloping from the alley side to the house side.",
       "Sheets cover the framing layout, footing and column details, a full family of welded connection details, design loading and purlin details, with notes referencing the 2021 IBC, ASCE 7-16, AISC 360-16, AWS D1.1 and ACI 318-19.",
@@ -227,6 +235,8 @@ export const projects: Project[] = [
     disciplines: ["Structural"],
     summary:
       "Structural drawings for a cantilevered steel solar parking canopy carrying 580 W panels on C-purlins over concrete pedestals.",
+    objective:
+      "Show how a cantilevered steel canopy carries a solar array over parking, with design loading, framing and panel layout presented so fabricators and reviewers can follow the structure.",
     overview: [
       "A structural drawing set for a two-bay parking canopy that supports a 580 W solar panel array. Curved steel columns rise from concrete pedestals and cantilever rafters out to carry C-purlins at 24″ on center.",
       "The package includes general structural notes and design loading (175 mph design wind speed), a 3D aerial perspective, a structural isometric, the canopy cross section, a spot detail, and the roof framing and panel layout plans.",
@@ -266,6 +276,8 @@ export const projects: Project[] = [
     disciplines: ["Structural", "Architectural"],
     summary:
       "Interior reconfiguration with an 18 ft load-bearing wall portion replaced by an LVL beam, plus wall removals and additions.",
+    objective:
+      "Open up a home's main living level while keeping the structure sound — showing clearly which walls change and how the load is carried by a new beam and posts.",
     overview: [
       "This residential alteration opens up the main living level. Existing and proposed floor plans identify each wall to be removed, removed and replaced, or added — color-coded so contractors and reviewers can read the intent at a glance.",
       "The key structural move replaces an 18 ft portion of a load-bearing wall between the living and dining rooms with an LVL beam on new posts. Supporting sheets provide modification notes, wall framing notes and typical LVL and header details. Foyer steps are also reconfigured.",
@@ -304,6 +316,8 @@ export const projects: Project[] = [
     disciplines: ["Structural"],
     summary:
       "A 27′ deck with stairs and guard rails, plus two alternative pergola framing options for the owner to choose from.",
+    objective:
+      "Give the owner two pergola framing approaches to compare, documented alongside a complete deck, stair and guard rail drawing set.",
     overview: [
       "A 13-sheet drawing set for a 27′ × 27′ L-shaped residential deck with two stairs, guard rail details and foundation post details — paired with two pergola options so the owner could compare framing approaches before construction.",
       "Pergola Option 1 uses 8″ × 8″ columns with doubled 2 × 8 beams and a dense rafter grid; Option 2 uses 6″ × 6″ posts with a simpler 2 × 8 rafter layout. Each option includes a framing plan, elevations, a section and framing-mount details.",
@@ -346,6 +360,8 @@ export const projects: Project[] = [
     location: "California",
     summary:
       "Structural drawings and a supporting calculation package for a three-post pergola with rafters at 16″ on center.",
+    objective:
+      "Document a compact attached pergola on only three posts, with the layout, section, connections and framing tied to a supporting structural calculation package.",
     overview: [
       "A residential pergola supported on three posts, documented with a post and grid layout, a building section from site finish to top of roof, connection details and a rafter framing plan.",
       "The drawings were accompanied by a 24-page structural calculation package referencing the 2021 IBC and IRC, ASCE 7-22, the 2022 California Building Code and the 2018 NDS for wood construction.",

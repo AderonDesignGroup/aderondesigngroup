@@ -4,9 +4,12 @@ import archImg from "@/assets/service-architectural.jpg";
 import { Button } from "@/components/ui/button";
 import { CtaBand } from "@/components/site/CtaBand";
 import { FaqList } from "@/components/site/FaqList";
+import { LicensedReview } from "@/components/site/LicensedReview";
 import { PageHero } from "@/components/site/PageHero";
+import { ProjectCard } from "@/components/site/ProjectCard";
 import { Reveal } from "@/components/site/Reveal";
 import { SectionHeading } from "@/components/site/SectionHeading";
+import { getProject } from "@/lib/projects";
 import { pageMeta } from "@/lib/site";
 
 export const Route = createFileRoute("/services/permit-drawings")({
@@ -49,7 +52,13 @@ const faqs = [
   },
 ];
 
+const relatedSlugs = ["two-story-single-family-permit-set", "freestanding-steel-carport", "load-bearing-wall-modification"];
+
 function PermitPage() {
+  const related = relatedSlugs.flatMap((slug) => {
+    const p = getProject(slug);
+    return p ? [p] : [];
+  });
   return (
     <>
       <PageHero
@@ -94,7 +103,36 @@ function PermitPage() {
         </div>
       </section>
 
+      <section className="section-y surface-ink relative isolate overflow-hidden">
+        <div className="absolute inset-0 -z-10 blueprint-grid-ink" />
+        <div className="container-site">
+          <SectionHeading
+            tone="dark"
+            eyebrow="Licensed review & stamping"
+            title="When your permit set needs a seal."
+            intro="Requirements differ by state and jurisdiction. We confirm what applies to your project before work begins."
+          />
+          <LicensedReview tone="dark" className="mt-10" />
+        </div>
+      </section>
+
       <section className="section-y surface-paper">
+        <div className="container-site">
+          <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
+            <SectionHeading eyebrow="Related work" title="Permit drawing examples" />
+            <Button asChild variant="outline">
+              <Link to="/projects">All projects</Link>
+            </Button>
+          </div>
+          <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {related.map((p) => (
+              <ProjectCard key={p.slug} project={p} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section-y">
         <div className="container-site grid gap-12 lg:grid-cols-[1fr_1.5fr] lg:gap-20">
           <SectionHeading eyebrow="FAQ" title="Permit documentation questions" />
           <FaqList items={faqs} />
