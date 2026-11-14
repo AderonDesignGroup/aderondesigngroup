@@ -2,6 +2,8 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import {
   ArrowRight,
   ArrowUpRight,
+  CalendarClock,
+  Check,
   ClipboardCheck,
   FileStack,
   Layers,
@@ -16,12 +18,14 @@ import { ProjectCard } from "@/components/site/ProjectCard";
 import { Reveal } from "@/components/site/Reveal";
 import { SectionHeading } from "@/components/site/SectionHeading";
 import { TeamCard } from "@/components/site/TeamCard";
+import { SampleNotice, TestimonialGrid } from "@/components/site/Testimonials";
 import { UsCoverageMap } from "@/components/site/UsCoverageMap";
 import { processSteps } from "@/lib/process";
 import { projects } from "@/lib/projects";
 import { getService } from "@/lib/services";
 import { SITE, pageMeta } from "@/lib/site";
 import { founder, team } from "@/lib/team";
+import { testimonials } from "@/lib/testimonials";
 
 const orgJsonLd = {
   "@context": "https://schema.org",
@@ -63,6 +67,60 @@ const strengths = [
   { icon: ClipboardCheck, title: "Organized project delivery", text: "Defined scope, clear deliverables and revision support within the agreed scope." },
 ];
 
+const trustLines = [
+  "Coordinated Architectural, Civil, Structural & MEP Documentation",
+  "Residential & Commercial Project Support",
+  "Clear Scope. Organized Drawings. Practical Design.",
+];
+
+const audiences = [
+  {
+    code: "01",
+    title: "Homeowners",
+    text: "Additions, remodels, structural changes and permit documentation — explained in plain language so you know what you need and why.",
+    links: [
+      { label: "Architectural design", to: "/services/architectural-design" },
+      { label: "Permit drawing support", to: "/services/permit-drawings" },
+    ],
+  },
+  {
+    code: "02",
+    title: "Home builders",
+    text: "Complete drawing packages with coordinated disciplines, constructible details, clear deliverables and revision support.",
+    links: [
+      { label: "Architectural design", to: "/services/architectural-design" },
+      { label: "MEP engineering", to: "/services/mep-engineering" },
+    ],
+  },
+  {
+    code: "03",
+    title: "Contractors",
+    text: "Drawings that support planning, framing, foundations, structural modifications and on-site coordination.",
+    links: [
+      { label: "Structural engineering", to: "/services/structural-engineering" },
+      { label: "Permit drawing support", to: "/services/permit-drawings" },
+    ],
+  },
+  {
+    code: "04",
+    title: "Architects & engineers",
+    text: "Technical collaboration and disciplined drafting that keeps documentation consistent and complements your own design work.",
+    links: [
+      { label: "Structural engineering", to: "/services/structural-engineering" },
+      { label: "MEP engineering", to: "/services/mep-engineering" },
+    ],
+  },
+  {
+    code: "05",
+    title: "Commercial developers",
+    text: "Organized drawing sets, multidisciplinary coordination, clearly defined scopes and dependable communication.",
+    links: [
+      { label: "Civil engineering", to: "/services/civil-engineering" },
+      { label: "All services", to: "/services" },
+    ],
+  },
+] as const;
+
 function Home() {
   const featured = [projects[0], projects[3], projects[1]].flatMap((p) => (p ? [p] : []));
   return (
@@ -103,10 +161,28 @@ function Home() {
                 <Link to="/services">Explore Our Services</Link>
               </Button>
             </div>
+            <Link
+              to="/book"
+              className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-ink-foreground underline-offset-4 hover:text-royal-bright hover:underline"
+            >
+              <CalendarClock className="h-4 w-4 text-royal-bright" aria-hidden="true" />
+              Prefer to talk first? Book a Consultation
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
             <p className="mt-10 font-mono text-xs uppercase tracking-[0.14em] text-ink-muted">
               Architectural Design • Civil &amp; Structural Engineering • MEP Design
             </p>
           </div>
+        </div>
+        <div className="border-t border-ink-border bg-ink/80 backdrop-blur-sm">
+          <ul className="container-site grid gap-x-8 gap-y-3 py-5 md:grid-cols-3">
+            {trustLines.map((t) => (
+              <li key={t} className="flex items-start gap-2.5 text-sm font-medium text-ink-foreground">
+                <Check className="mt-0.5 h-4 w-4 shrink-0 text-royal-bright" aria-hidden="true" />
+                {t}
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
@@ -151,6 +227,35 @@ function Home() {
                     </span>
                   </div>
                 </Link>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* WHO WE WORK WITH */}
+      <section className="section-y surface-paper">
+        <div className="container-site">
+          <SectionHeading
+            eyebrow="Who We Work With"
+            title="Support shaped around the way you build."
+            intro="Every client comes to us with a different starting point. Here's how we help each one."
+          />
+          <div className="mt-12 grid gap-px overflow-hidden border border-border bg-border sm:grid-cols-2 lg:grid-cols-5">
+            {audiences.map((a, i) => (
+              <Reveal key={a.title} delay={i * 60} className="flex flex-col bg-card p-6 sm:p-7">
+                <span className="font-mono text-xs text-royal">{a.code}</span>
+                <h3 className="mt-4 text-lg font-bold text-foreground">{a.title}</h3>
+                <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">{a.text}</p>
+                <ul className="mt-6 space-y-2 border-t border-border pt-4">
+                  {a.links.map((l) => (
+                    <li key={l.label}>
+                      <Link to={l.to} className="inline-flex items-center gap-1.5 text-sm font-semibold text-royal hover:underline">
+                        {l.label} <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
               </Reveal>
             ))}
           </div>
@@ -248,29 +353,18 @@ function Home() {
         </div>
       </section>
 
-      {/* CLIENT FEEDBACK */}
+      {/* TESTIMONIALS */}
       <section className="section-y">
-        <div className="container-site grid gap-12 lg:grid-cols-[1fr_1.2fr] lg:gap-20">
-          <SectionHeading
-            eyebrow="Client Experience"
-            title="What working with us looks like."
-            intro="Every ADERON project follows the same standard — from the first conversation to final document delivery."
-          />
-          <div className="grid gap-4 sm:grid-cols-2">
-            {[
-              ["A defined scope", "A written quotation that lists the sheets and disciplines included."],
-              ["One point of contact", "Questions go to one person who knows your project."],
-              ["Coordinated sheets", "Architecture, structure and MEP checked against each other."],
-              ["Revision support", "Comments addressed within the agreed scope, including plan review."],
-            ].map(([t, d]) => (
-              <div key={t} className="border border-border p-6">
-                <h3 className="font-bold text-foreground">{t}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{d}</p>
-              </div>
-            ))}
-            <Link to="/testimonials" className="text-sm font-semibold text-royal hover:underline sm:col-span-2">
-              Read about the ADERON client experience →
-            </Link>
+        <div className="container-site">
+          <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+            <SectionHeading eyebrow="Client Feedback" title="What Our Clients Say." />
+            <Button asChild variant="outline" className="self-start lg:self-auto">
+              <Link to="/testimonials">All testimonials</Link>
+            </Button>
+          </div>
+          <SampleNotice className="mt-8" />
+          <div className="mt-8">
+            <TestimonialGrid items={testimonials.slice(0, 3)} />
           </div>
         </div>
       </section>
