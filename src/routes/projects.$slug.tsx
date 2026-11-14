@@ -94,6 +94,11 @@ function ProjectPage() {
       <section className="section-y">
         <div className="container-site grid gap-12 lg:grid-cols-[1fr_20rem] lg:gap-16">
           <div className="min-w-0 space-y-14">
+            <div className="border-l-2 border-royal bg-paper p-6 sm:p-7">
+              <p className="eyebrow text-royal">Project objective</p>
+              <p className="mt-3 text-lg leading-relaxed text-foreground">{project.objective}</p>
+            </div>
+
             <div>
               <h2 className="text-2xl font-bold text-foreground sm:text-3xl">Project overview</h2>
               <div className="mt-5 space-y-4 leading-relaxed text-muted-foreground">
@@ -105,7 +110,7 @@ function ProjectPage() {
 
             <div className="grid gap-8 md:grid-cols-2">
               <div>
-                <h2 className="text-xl font-bold text-foreground">Scope of work</h2>
+                <h2 className="text-xl font-bold text-foreground">Documentation scope</h2>
                 <ul className="mt-4 space-y-3">
                   {project.scope.map((s) => (
                     <li key={s} className="flex gap-3 text-sm text-foreground">
