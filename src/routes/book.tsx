@@ -2,10 +2,11 @@ import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { queryOptions, useQueryClient, useSuspenseQuery } from "@tanstack/react-query";
-import { CalendarCheck, CalendarDays, CheckCircle2, Clock, Loader2, Video } from "lucide-react";
+import { CalendarCheck, CalendarDays, CheckCircle2, Clock, Globe2, Loader2, Video } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Field, fieldCls } from "@/components/site/form-fields";
 import { PageHero } from "@/components/site/PageHero";
+import { BOOKING } from "@/lib/booking";
 import { bookConsultation, getAvailability } from "@/lib/booking.functions";
 import { EMAIL_HREF, SITE, pageMeta } from "@/lib/site";
 import { cn } from "@/lib/utils";
@@ -28,6 +29,32 @@ export const Route = createFileRoute("/book")({
   component: BookPage,
 });
 
+const US_ZONES = [
+  "America/New_York",
+  "America/Chicago",
+  "America/Denver",
+  "America/Phoenix",
+  "America/Los_Angeles",
+  "America/Anchorage",
+  "Pacific/Honolulu",
+];
+
+function zoneLabel(tz: string) {
+  try {
+    const name = new Intl.DateTimeFormat("en-US", { timeZone: tz, timeZoneName: "long" })
+      .formatToParts(new Date())
+      .find((p) => p.type === "timeZoneName")?.value;
+    const city = tz.split("/").pop()?.replace(/_/g, " ") ?? tz;
+    return name ? `${name} (${city})` : city;
+  } catch {
+    return tz;
+  }
+}
+
+function hourLabel(h: number) {
+  return `${h % 12 === 0 ? 12 : h % 12}:00 ${h < 12 ? "a.m." : "p.m."}`;
+}
+
 type Errors = Partial<Record<"fullName" | "email" | "phone" | "topic", string>>;
 
 function BookPage() {
@@ -36,14 +63,19 @@ function BookPage() {
   const book = useServerFn(bookConsultation);
   // Render in the business time zone on the server, then switch to the visitor's own zone after hydration.
   const [visitorTz, setVisitorTz] = useState<string>(data.timeZone);
+  const [detectedTz, setDetectedTz] = useState<string | null>(null);
   useEffect(() => {
     try {
       const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
-      if (tz) setVisitorTz(tz);
+      if (tz) {
+        setVisitorTz(tz);
+        setDetectedTz(tz);
+      }
     } catch {
       /* keep business time zone */
     }
   }, []);
+  const zoneOptions = detectedTz && !US_ZONES.includes(detectedTz) ? [detectedTz, ...US_ZONES] : US_ZONES;
 
   const days = useMemo(() => {
     const fmtKey = new Intl.DateTimeFormat("en-CA", { timeZone: visitorTz, year: "numeric", month: "2-digit", day: "2-digit" });
@@ -130,8 +162,10 @@ function BookPage() {
               <CheckCircle2 className="mx-auto h-12 w-12 text-success" aria-hidden="true" />
               <h2 className="mt-5 text-2xl font-bold text-foreground">Your consultation is booked.</h2>
               <p className="mt-3 text-foreground">{longFmt.format(new Date(done.start))}</p>
-              <p className="mt-2 text-sm text-muted-foreground">
-                A calendar invitation has been sent to your email address.
+              <p className="mt-1 text-xs text-muted-foreground">Shown in {zoneLabel(visitorTz)}</p>
+              <p className="mt-4 text-sm text-muted-foreground">
+                A Google Calendar invitation has been sent to your email address. Check your spam folder if it doesn't
+                arrive within a few minutes.
               </p>
               {done.meetLink && (
                 <Button asChild className="mt-6">
@@ -140,6 +174,20 @@ function BookPage() {
                   </a>
                 </Button>
               )}
+              <div className="mt-8 border-t border-border pt-6 text-left text-sm text-muted-foreground">
+                <h3 className="font-bold text-foreground">Need to reschedule or cancel?</h3>
+                <p className="mt-2">
+                  Reply to the invitation email, or contact us at{" "}
+                  <a href={EMAIL_HREF} className="text-royal hover:underline">
+                    {SITE.email}
+                  </a>{" "}
+                  or{" "}
+                  <a href={SITE.phoneHref} className="text-royal hover:underline">
+                    {SITE.phoneDisplay}
+                  </a>
+                  , and we'll find a new time. You can also decline the invitation in your calendar to cancel.
+                </p>
+              </div>
             </div>
           ) : !data.ok ? (
             <div className="mx-auto max-w-xl border border-border bg-paper p-8 text-center">
@@ -167,10 +215,32 @@ function BookPage() {
           ) : (
             <div className="grid gap-10 lg:grid-cols-[1.25fr_1fr] lg:gap-14">
               <div className="min-w-0">
-                <div className="flex items-center justify-between gap-4">
-                  <h2 className="text-xl font-bold text-foreground">1. Choose a day</h2>
-                  <p className="text-xs text-muted-foreground">Times shown in {visitorTz.replace(/_/g, " ")}</p>
+                <div className="mb-8 flex flex-col gap-3 border border-border bg-paper p-4 sm:flex-row sm:items-center sm:justify-between">
+                  <label htmlFor="bk-tz" className="flex items-center gap-2 text-sm font-semibold text-foreground">
+                    <Globe2 className="h-4 w-4 text-royal" aria-hidden="true" />
+                    Times shown in
+                  </label>
+                  <div className="min-w-0 sm:w-80">
+                    <select
+                      id="bk-tz"
+                      value={visitorTz}
+                      onChange={(e) => {
+                        setVisitorTz(e.target.value);
+                        setDayKey(null);
+                        setSlot(null);
+                      }}
+                      className={fieldCls}
+                    >
+                      {zoneOptions.map((tz) => (
+                        <option key={tz} value={tz}>
+                          {zoneLabel(tz)}
+                          {tz === detectedTz ? " — your device" : ""}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
                 </div>
+                <h2 className="text-xl font-bold text-foreground">1. Choose a day</h2>
                 <div role="listbox" aria-label="Available days" className="-mx-1 mt-4 flex snap-x gap-2 overflow-x-auto px-1 pb-2">
                   {days.map((d) => {
                     const active = d.key === activeDay?.key;
@@ -227,6 +297,10 @@ function BookPage() {
                     </button>
                   ))}
                 </div>
+                <p className="mt-5 text-xs leading-relaxed text-muted-foreground">
+                  Consultations run {BOOKING.slotMinutes} minutes, Monday to Friday, {hourLabel(BOOKING.startHour)} –{" "}
+                  {hourLabel(BOOKING.endHour)} {zoneLabel(BOOKING.timeZone)}. Times already taken on our calendar are not shown.
+                </p>
                 {message && (
                   <p role="alert" className="mt-5 border-l-2 border-destructive bg-destructive/5 p-3 text-sm text-destructive">
                     {message}
@@ -275,6 +349,9 @@ function BookPage() {
                       Privacy Policy
                     </Link>
                     . Consultations are for discussing scope; no professional advice is given until an agreement is in place.
+                  </p>
+                  <p className="text-xs text-muted-foreground">
+                    To reschedule or cancel later, reply to your invitation or email {SITE.email}.
                   </p>
                 </form>
               </div>
