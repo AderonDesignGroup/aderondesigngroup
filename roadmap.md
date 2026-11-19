@@ -1,5 +1,15 @@
 # ADERON website roadmap
 
+## Current improvement request
+- [ ] Correct public email and preserve branding
+- [ ] Replace fictional team with capabilities; genuine founder photo needed if absent
+- [ ] Replace fabricated testimonials with company values
+- [ ] Replace assumed calendar availability with stored consultation requests
+- [ ] Inspect every accessible PDF, verify restrictions, group drawings and accurate counts
+- [ ] Improve portfolio discipline filters and drawing presentation
+- [ ] Test inquiries, navigation, mobile layouts, filters and viewer
+- [ ] Detailed completion report with inspected/excluded files and counts
+
 - [x] Design system, logo, favicon, shared layout
 - [x] Home, Services (+4 service pages, permit support), About, Team, Process, FAQ
 - [x] Projects index + project detail pages (reorganized, sheet tabs)
