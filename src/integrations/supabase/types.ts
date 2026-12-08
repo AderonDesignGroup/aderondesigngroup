@@ -26,6 +26,7 @@ export type Database = {
           permission_to_publish: boolean
           project_type: string | null
         }
+        ComputedFields: never
         Insert: {
           approved?: boolean
           client_type: string
@@ -67,6 +68,7 @@ export type Database = {
           state: string | null
           status: string
         }
+        ComputedFields: never
         Insert: {
           attachment_name?: string | null
           attachment_path?: string | null
