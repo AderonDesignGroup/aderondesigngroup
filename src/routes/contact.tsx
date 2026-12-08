@@ -40,7 +40,7 @@ export const Route = createFileRoute("/contact")({
     pageMeta({
       title: "Contact / Request a Quote",
       description:
-        "Request a quotation from ADERON Design Group. Email aderindesigngroup@gmail.com, call or WhatsApp +1 913 291 5127, or submit your project details and drawings online.",
+        "Request a quotation from ADERON Design Group. Email aderondesigngroup@gmail.com, call or WhatsApp +1 913 291 5127, or submit your project details and drawings online.",
       path: "/contact",
     }),
   component: ContactPage,
@@ -96,10 +96,10 @@ function ContactPage() {
               <CalendarClock className="h-6 w-6 text-royal" aria-hidden="true" />
               <h2 className="mt-3 text-lg font-bold text-foreground">Prefer to talk it through?</h2>
               <p className="mt-1 text-sm text-muted-foreground">
-                Book a free consultation call at a time that suits you. You'll get a Google Meet link by email.
+                Request a consultation and we'll reply to arrange a time that suits you both.
               </p>
               <Button asChild variant="accent" className="mt-4">
-                <Link to="/book">Book a consultation</Link>
+                <Link to="/book">Request a consultation</Link>
               </Button>
             </div>
 
@@ -163,12 +163,12 @@ function ContactPage() {
             <div className="border border-border bg-card p-6 sm:p-8">
               <h3 className="text-lg font-bold text-foreground">Rather discuss it first?</h3>
               <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                Book a free 30-minute video consultation from the times shown on our calendar, or reach us directly by
+                Request a consultation and we'll contact you to arrange a time, or reach us directly by
                 phone, WhatsApp or email.
               </p>
               <div className="mt-6 flex flex-col gap-3 sm:flex-row">
                 <Button asChild>
-                  <Link to="/book">Book a Consultation</Link>
+                  <Link to="/book">Request a Consultation</Link>
                 </Button>
                 <Button asChild variant="outline">
                   <a href={WHATSAPP_HREF} target="_blank" rel="noopener noreferrer">

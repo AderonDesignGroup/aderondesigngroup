@@ -1,137 +1,102 @@
-import tommy from "@/assets/team/tommy.jpg";
-import daniel from "@/assets/team/daniel-brooks.jpg";
-import olivia from "@/assets/team/olivia-bennett.jpg";
-import marcus from "@/assets/team/marcus-reed.jpg";
-import ethan from "@/assets/team/ethan-walker.jpg";
-import sophia from "@/assets/team/sophia-martinez.jpg";
-import james from "@/assets/team/james-carter.jpg";
-import ava from "@/assets/team/ava-thompson.jpg";
-import noah from "@/assets/team/noah-williams.jpg";
-import isabella from "@/assets/team/isabella-chen.jpg";
-import liam from "@/assets/team/liam-foster.jpg";
-import grace from "@/assets/team/grace-patel.jpg";
+import { Building2, Cable, Droplets, FileCheck2, Fan, Landmark, Layers3, Waypoints } from "lucide-react";
+import adu12 from "@/assets/projects/adu-12.jpg.asset.json";
+import adu14 from "@/assets/projects/adu-14.jpg.asset.json";
+import adu1 from "@/assets/projects/adu-1.jpg.asset.json";
+import condoSite from "@/assets/projects/condo-site.jpg.asset.json";
+import carport5 from "@/assets/projects/carport-5.jpg.asset.json";
+import condoSections from "@/assets/projects/condo-sections.jpg.asset.json";
+import pmPlFloor from "@/assets/projects/permit-pl-floor.jpg.asset.json";
+import adu9 from "@/assets/projects/adu-9.jpg.asset.json";
 
-export type TeamMember = {
-  slug: string;
-  name: string;
-  role: string;
-  discipline: string;
-  bio: string;
-  photo: string;
-  /** Tommy is the confirmed founder; all other profiles are illustrative until approved. */
-  illustrative: boolean;
-};
-
-export const founder: TeamMember = {
-  slug: "tommy",
+export const founder = {
   name: "Tommy",
   role: "Founder & Project Director",
-  discipline: "Leadership",
   bio: "Tommy founded ADERON Design Group to give homeowners, contractors and developers a single, organized point of contact for architectural and engineering documentation. He leads project intake, sets the scope with each client, coordinates the disciplines working on a drawing package and keeps communication clear from the first call to final delivery. His focus is simple: thoughtful design, practical documents and a process clients can follow.",
-  photo: tommy,
-  illustrative: false,
+  /** Set to an approved photograph of Tommy when one is supplied. */
+  photo: null as string | null,
 };
 
-export const team: TeamMember[] = [
+export type Capability = {
+  title: string;
+  icon: typeof Building2;
+  text: string;
+  items: string[];
+  to: string;
+  image: string;
+  imageAlt: string;
+};
+
+export const capabilities: Capability[] = [
   {
-    slug: "daniel-brooks",
-    name: "Daniel Brooks",
-    role: "Senior Project Manager",
-    discipline: "Project Management",
-    bio: "Daniel keeps multi-discipline packages on schedule — tracking scope, revision rounds and client decisions so every sheet in a set reflects the same agreed design.",
-    photo: daniel,
-    illustrative: true,
+    title: "Architectural Design",
+    icon: Building2,
+    text: "Floor plans, elevations, sections and schedules that define the design and read clearly at plan review.",
+    items: ["Floor & roof plans", "Elevations & sections", "Door & window schedules"],
+    to: "/services/architectural-design",
+    image: pmPlFloor.url,
+    imageAlt: "Architectural floor plans from a residential permit set",
   },
   {
-    slug: "olivia-bennett",
-    name: "Olivia Bennett",
-    role: "Architectural Design Lead",
-    discipline: "Architectural",
-    bio: "Olivia shapes floor plans, elevations and sections, translating a client's goals for a home, addition or tenant space into clear, buildable architectural drawings.",
-    photo: olivia,
-    illustrative: true,
+    title: "Civil Engineering",
+    icon: Landmark,
+    text: "Site layout, grading, drainage and utility documentation, prepared where qualified and authorized.",
+    items: ["Site plans", "Grading & drainage", "Utility layouts"],
+    to: "/services/civil-engineering",
+    image: condoSite.url,
+    imageAlt: "Site plan showing a building footprint and landscaped grounds",
   },
   {
-    slug: "marcus-reed",
-    name: "Marcus Reed",
-    role: "Civil Engineering Coordinator",
-    discipline: "Civil",
-    bio: "Marcus coordinates site plans, grading and drainage documentation and utility layouts, making sure what happens on the site supports what happens in the building.",
-    photo: marcus,
-    illustrative: true,
+    title: "Structural Engineering",
+    icon: Layers3,
+    text: "Foundations, framing and connection details for alterations, decks, carports, canopies and new homes.",
+    items: ["Foundation plans", "Framing plans", "Connection details"],
+    to: "/services/structural-engineering",
+    image: carport5.url,
+    imageAlt: "Welded steel connection details for a carport",
   },
   {
-    slug: "ethan-walker",
-    name: "Ethan Walker",
-    role: "Structural Design Lead",
-    discipline: "Structural",
-    bio: "Ethan develops framing plans, foundation drawings and connection details for wall removals, carports, canopies, decks and other structural scopes.",
-    photo: ethan,
-    illustrative: true,
+    title: "Mechanical Engineering",
+    icon: Fan,
+    text: "HVAC layouts, equipment locations and ventilation documentation coordinated with the architecture.",
+    items: ["HVAC layouts", "Ductwork routing", "Equipment schedules"],
+    to: "/services/mep-engineering",
+    image: adu9.url,
+    imageAlt: "Building section used to coordinate building systems",
   },
   {
-    slug: "sophia-martinez",
-    name: "Sophia Martinez",
-    role: "MEP Design Coordinator",
-    discipline: "MEP",
-    bio: "Sophia brings mechanical, electrical and plumbing layouts together, resolving routing conflicts early so systems fit the architecture and the structure.",
-    photo: sophia,
-    illustrative: true,
+    title: "Electrical Engineering",
+    icon: Cable,
+    text: "Lighting, power and device layouts with legends and notes that installers can follow.",
+    items: ["Lighting & power plans", "Device legends", "Panel coordination"],
+    to: "/services/mep-engineering",
+    image: adu12.url,
+    imageAlt: "Ground floor electrical plan with legend",
   },
   {
-    slug: "james-carter",
-    name: "James Carter",
-    role: "Construction & Contractor Liaison",
-    discipline: "Construction",
-    bio: "James is the bridge to the field — answering contractor questions, reviewing site conditions against the drawings and feeding practical lessons back into the design.",
-    photo: james,
-    illustrative: true,
+    title: "Plumbing Engineering",
+    icon: Droplets,
+    text: "Water supply, sanitary drainage and fixture layouts coordinated with framing and finishes.",
+    items: ["Supply & waste layouts", "Fixture legends", "Riser coordination"],
+    to: "/services/mep-engineering",
+    image: adu14.url,
+    imageAlt: "Plumbing plan with hot, cold and sewer lines",
   },
   {
-    slug: "ava-thompson",
-    name: "Ava Thompson",
-    role: "Mechanical & HVAC Design Specialist",
-    discipline: "Mechanical",
-    bio: "Ava lays out HVAC equipment, ductwork and ventilation, and prepares the mechanical schedules that let installers and reviewers understand the system at a glance.",
-    photo: ava,
-    illustrative: true,
+    title: "CAD & BIM Documentation",
+    icon: Waypoints,
+    text: "Consistent drawing standards, sheet organization and coordinated models across every discipline.",
+    items: ["Drafting standards", "Sheet indexing", "Coordinated sets"],
+    to: "/projects",
+    image: condoSections.url,
+    imageAlt: "Building sections from an architectural drawing set",
   },
   {
-    slug: "noah-williams",
-    name: "Noah Williams",
-    role: "Electrical Design Specialist",
-    discipline: "Electrical",
-    bio: "Noah prepares electrical floor plans, lighting layouts and power distribution drawings, with equipment schedules that keep panels, circuits and fixtures organized.",
-    photo: noah,
-    illustrative: true,
-  },
-  {
-    slug: "isabella-chen",
-    name: "Isabella Chen",
-    role: "Plumbing Design Specialist",
-    discipline: "Plumbing",
-    bio: "Isabella documents water supply and sanitary drainage layouts and fixture schedules, coordinating pipe routes with framing and finished spaces.",
-    photo: isabella,
-    illustrative: true,
-  },
-  {
-    slug: "liam-foster",
-    name: "Liam Foster",
-    role: "CAD & BIM Manager",
-    discipline: "CAD / BIM",
-    bio: "Liam maintains drawing standards, templates and models, so every package leaves the studio with consistent layers, line weights, sheet numbering and title blocks.",
-    photo: liam,
-    illustrative: true,
-  },
-  {
-    slug: "grace-patel",
-    name: "Grace Patel",
-    role: "Client Relations & Project Support",
-    discipline: "Client Support",
-    bio: "Grace is often the first voice clients hear — gathering project information, organizing uploaded files and keeping everyone updated on progress and next steps.",
-    photo: grace,
-    illustrative: true,
+    title: "Permit Drawing Support",
+    icon: FileCheck2,
+    text: "Organized drawing packages and revision support for plan-review comments — approval always rests with the jurisdiction.",
+    items: ["Permit drawing sets", "Plan-review revisions", "Document organization"],
+    to: "/services/permit-drawings",
+    image: adu1.url,
+    imageAlt: "Ground floor plan from a construction drawing set",
   },
 ];
-
-export const allTeam: TeamMember[] = [founder, ...team];

@@ -2,7 +2,7 @@ export const SITE = {
   name: "ADERON Design Group",
   shortName: "ADERON",
   founder: "Tommy",
-  email: "aderindesigngroup@gmail.com",
+  email: "aderondesigngroup@gmail.com",
   phoneDisplay: "+1 913 291 5127",
   phoneHref: "tel:+19132915127",
   whatsappDisplay: "+1 913 291 5127",

@@ -16,7 +16,7 @@ import { Field, fieldCls } from "./form-fields";
 
 type Errors = Partial<Record<string, string>>;
 
-export function InquiryForm() {
+export function InquiryForm({ defaultService = "" }: { defaultService?: string } = {}) {
   const upload = useServerFn(createUploadTicket);
   const submit = useServerFn(submitInquiry);
   const startedAt = useRef(Date.now());
@@ -156,7 +156,7 @@ export function InquiryForm() {
         </select>
       </Field>
       <Field id="service" label="Service Required" required error={err("service")}>
-        <select id="service" name="service" defaultValue="" className={fieldCls} {...aria("service")}>
+        <select id="service" name="service" defaultValue={defaultService} className={fieldCls} {...aria("service")}>
           <option value="" disabled>
             Select a service
           </option>

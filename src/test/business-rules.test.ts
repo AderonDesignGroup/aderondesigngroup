@@ -8,8 +8,8 @@ describe("contact details", () => {
   it("WhatsApp link uses +1 913 291 5127", () => {
     expect(WHATSAPP_HREF.startsWith("https://wa.me/19132915127")).toBe(true);
   });
-  it("email is spelled aderindesigngroup@gmail.com", () => {
-    expect(SITE.email).toBe("aderindesigngroup@gmail.com");
+  it("email is aderondesigngroup@gmail.com", () => {
+    expect(SITE.email).toBe("aderondesigngroup@gmail.com");
   });
 });
 
@@ -29,11 +29,20 @@ describe("portfolio filters", () => {
   it("only shows filters that have matching projects", () => {
     const filters = availableFilters();
     expect(filters).not.toContain("Civil");
-    expect(filters).not.toContain("MEP");
-    expect(filters).toContain("Residential");
+    expect(filters).not.toContain("Mechanical");
+    expect(filters).toContain("Electrical");
+    expect(filters).toContain("Multidisciplinary");
+    expect(filters).toContain("Calculations & Reports");
   });
-  it("has seven projects", () => {
-    expect(projects).toHaveLength(7);
+  it("has eight public projects", () => {
+    expect(projects).toHaveLength(8);
+  });
+  it("never displays more sheets than the original package contains", () => {
+    for (const p of projects) expect(p.drawings.length).toBeLessThanOrEqual(p.packageSheets);
+  });
+  it("keeps restricted packages unpublished", () => {
+    const text = JSON.stringify(projects).toLowerCase();
+    for (const banned of ["oaks mall", "custom door", "miami"]) expect(text).not.toContain(banned);
   });
 });
 

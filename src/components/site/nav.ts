@@ -10,7 +10,7 @@ export const companyLinks = [
   { to: "/about", label: "About Us" },
   { to: "/team", label: "Our Team" },
   { to: "/process", label: "Our Process" },
-  { to: "/testimonials", label: "Client Experience" },
+  { to: "/testimonials", label: "Why ADERON" },
   { to: "/faq", label: "FAQ" },
-  { to: "/book", label: "Book a Consultation" },
+  { to: "/book", label: "Request a Consultation" },
 ] as const;

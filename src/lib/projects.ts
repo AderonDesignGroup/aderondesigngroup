@@ -1,3 +1,12 @@
+import adu1 from "@/assets/projects/adu-1.jpg.asset.json";
+import adu2 from "@/assets/projects/adu-2.jpg.asset.json";
+import adu3 from "@/assets/projects/adu-3.jpg.asset.json";
+import adu4 from "@/assets/projects/adu-4.jpg.asset.json";
+import adu5 from "@/assets/projects/adu-5.jpg.asset.json";
+import adu9 from "@/assets/projects/adu-9.jpg.asset.json";
+import adu11 from "@/assets/projects/adu-11.jpg.asset.json";
+import adu12 from "@/assets/projects/adu-12.jpg.asset.json";
+import adu14 from "@/assets/projects/adu-14.jpg.asset.json";
 import pmDtArch from "@/assets/projects/permit-dt-arch.jpg.asset.json";
 import pmDtFrame from "@/assets/projects/permit-dt-frame.jpg.asset.json";
 import pmDtPt from "@/assets/projects/permit-dt-pt.jpg.asset.json";
@@ -46,7 +55,7 @@ import wall4 from "@/assets/projects/wall-4.jpg.asset.json";
 import wall5 from "@/assets/projects/wall-5.jpg.asset.json";
 
 export type Sector = "Residential" | "Commercial";
-export type Discipline = "Architectural" | "Civil" | "Structural" | "MEP";
+export type Discipline = "Architectural" | "Civil" | "Structural" | "Mechanical" | "Electrical" | "Plumbing";
 
 export type Drawing = {
   src: string;
@@ -72,6 +81,10 @@ export type Project = {
   scope: string[];
   deliverables: string[];
   facts: { label: string; value: string }[];
+  /** Total sheets in the original drawing package (not all are displayed). */
+  packageSheets: number;
+  /** Pages of supporting calculations / technical reports (not displayed). */
+  calcPages?: number;
   cover: Drawing;
   drawings: Drawing[];
 };
@@ -122,6 +135,7 @@ export const projects: Project[] = [
       { label: "Stories", value: "2" },
       { label: "Foundation", value: "Post-tensioned slab" },
     ],
+    packageSheets: 36,
     cover: d(pmPlElev1, 1985, 1497, "Front & left elevations", "Front Spanish bungalow elevation and left elevation of a two-story home", "Elevations"),
     drawings: [
       d(pmPlFloor, 1984, 1498, "First & second floor plans", "First and second floor plans of a two-story single-family home", "Plans"),
@@ -136,6 +150,55 @@ export const projects: Project[] = [
       d(pmDtStruct, 1978, 1514, "Structural details", "Sheet of structural connection details", "Details"),
       d(pmDtFrame, 1980, 1513, "Typical framing details", "Typical framing cross section and framing elevation details", "Details"),
       d(pmDtPt, 1985, 1520, "Post-tension slab details", "Post-tensioned slab foundation details", "Details"),
+    ],
+  },
+  {
+    slug: "adu-unit-construction-drawings",
+    title: "Two-Level ADU — Multidisciplinary Construction Drawings",
+    category: "Accessory Dwelling Unit",
+    sectors: ["Residential"],
+    disciplines: ["Architectural", "Structural", "Electrical", "Plumbing"],
+    summary:
+      "A 14-sheet new-build drawing set for a compact 20′ × 16′ accessory dwelling unit with a loft bedroom, covered porch and deck — architectural, structural, electrical and plumbing sheets in one package.",
+    objective:
+      "Document a small two-level dwelling completely — layout, foundation, framing, elevations and building systems — so every trade works from one coordinated set.",
+    overview: [
+      "A new-build accessory dwelling unit with a ground floor of bath, kitchen and living area, a spiral stair to a loft bedroom with walkway and deck, and a covered front porch on pressure-treated 6×6 posts.",
+      "The package combines architectural plans and elevations, a foundation plan with footing and wall-section details, floor and roof framing plans, a building section, and ground-floor electrical and plumbing layouts with legends and notes.",
+    ],
+    scope: [
+      "Ground floor and loft (first floor) plans",
+      "Floor foundation plan with footing detail and wall section",
+      "First-floor framing plan with post-to-beam detail",
+      "Front, rear, left and right elevations",
+      "Building section with insulation and framing notes",
+      "Roof plan and roof framing plan",
+      "Electrical plans with legend and notes",
+      "Plumbing plan with supply, sewer and fixture legend",
+    ],
+    deliverables: [
+      "Architectural sheets A001–A011",
+      "Electrical sheets E001–E002",
+      "Plumbing sheet P001",
+    ],
+    facts: [
+      { label: "Footprint", value: "20′-0″ × 16′-0″ + porch" },
+      { label: "Levels", value: "Ground floor + loft" },
+      { label: "Framing", value: "2×10 joists @ 16″, 2×8 rafters @ 24″" },
+      { label: "Disciplines", value: "Arch / Structural / Electrical / Plumbing" },
+    ],
+    packageSheets: 14,
+    cover: d(adu1, 1800, 1200, "Ground floor plan", "ADU ground floor plan with bath, kitchen, living area, spiral stair and porch", "Architectural"),
+    drawings: [
+      d(adu1, 1800, 1200, "Ground floor plan", "ADU ground floor plan with bath, kitchen, living area, spiral stair and porch", "Architectural"),
+      d(adu2, 1800, 1200, "Loft floor plan", "ADU first floor plan with loft bedroom, walkway and deck", "Architectural"),
+      d(adu5, 1800, 1200, "Front elevation", "ADU front elevation with level markers", "Architectural"),
+      d(adu9, 1800, 1200, "Building section", "ADU building section with framing and insulation notes", "Architectural"),
+      d(adu3, 1800, 1200, "Foundation plan & footing details", "Floor foundation plan with footing detail and wall section", "Structural"),
+      d(adu4, 1800, 1200, "First-floor framing plan", "First floor framing plan with joists, beams and post-to-beam detail", "Structural"),
+      d(adu11, 1800, 1200, "Roof framing plan", "Roof framing plan with ridge beam and rafters at 24 inches on center", "Structural"),
+      d(adu12, 1800, 1200, "Electrical plan", "Ground floor electrical plan with lighting, outlets and legend", "MEP"),
+      d(adu14, 1800, 1200, "Plumbing plan", "Plumbing plan with hot, cold and sewer lines and fixture legend", "MEP"),
     ],
   },
   {
@@ -172,6 +235,7 @@ export const projects: Project[] = [
       { label: "Codes referenced", value: "2021 IBC / IRC, ASCE 7-16" },
       { label: "Discipline", value: "Architectural" },
     ],
+    packageSheets: 20,
     cover: d(condoElev, 1800, 812, "Front & back elevations", "Front and back elevation drawings of a four-story condominium building"),
     drawings: [
       d(condoElev, 1800, 812, "Front & back elevations", "Front and back elevation drawings of a four-story condominium building"),
@@ -217,6 +281,7 @@ export const projects: Project[] = [
       { label: "Roof", value: "26 ga R-panel" },
       { label: "Codes referenced", value: "2021 IBC, ASCE 7-16, AISC 360-16" },
     ],
+    packageSheets: 7,
     cover: d(carportRender, 1300, 868, "Proposed carport visualization", "Visualization of a dark steel carport with a wood-plank ceiling beside a brick house"),
     drawings: [
       d(carportRender, 1300, 868, "Proposed carport visualization", "Visualization of a dark steel carport with a wood-plank ceiling beside a brick house"),
@@ -259,6 +324,7 @@ export const projects: Project[] = [
       { label: "Design wind speed", value: "175 mph" },
       { label: "Discipline", value: "Structural" },
     ],
+    packageSheets: 9,
     cover: d(solar2, 1755, 1070, "Aerial perspective", "3D aerial perspective of a steel solar parking canopy on concrete pedestals"),
     drawings: [
       d(solar2, 1755, 1070, "Aerial perspective", "3D aerial perspective of a steel solar parking canopy on concrete pedestals"),
@@ -300,6 +366,7 @@ export const projects: Project[] = [
       { label: "Type", value: "Interior structural alteration" },
       { label: "Disciplines", value: "Structural / Architectural" },
     ],
+    packageSheets: 5,
     cover: d(wall1, 1800, 987, "Existing floor plan — modifications", "Floor plan with color-coded walls to be removed, replaced and added"),
     drawings: [
       d(wall1, 1800, 987, "Existing floor plan — modifications", "Floor plan with color-coded walls to be removed, replaced and added"),
@@ -340,6 +407,7 @@ export const projects: Project[] = [
       { label: "Footings", value: "12″ × 12″ with 6 × 6 posts" },
       { label: "Discipline", value: "Structural" },
     ],
+    packageSheets: 13,
     cover: d(deck4, 1347, 1044, "Deck framing plan", "Deck framing plan with joists and stairs"),
     drawings: [
       d(deck2, 1428, 1033, "Deck plan & post detail", "Proposed L-shaped deck plan with a post and footing detail"),
@@ -384,6 +452,7 @@ export const projects: Project[] = [
       { label: "Codes referenced", value: "2021 IBC/IRC, ASCE 7-22, 2022 CBC" },
       { label: "Calculations", value: "24-page package" },
     ],
+    packageSheets: 5, calcPages: 24,
     cover: d(pergola5, 1782, 1035, "Rafter framing plan", "Pergola rafter framing plan with rafters at 16 inches on center"),
     drawings: [
       d(pergola5, 1782, 1035, "Rafter framing plan", "Pergola rafter framing plan with rafters at 16 inches on center"),
@@ -398,16 +467,41 @@ export function getProject(slug: string) {
   return projects.find((p) => p.slug === slug);
 }
 
-export const projectFilters = ["All", "Residential", "Commercial", "Architectural", "Civil", "Structural", "MEP"] as const;
+export const projectFilters = [
+  "All",
+  "Residential",
+  "Commercial",
+  "Architectural",
+  "Civil",
+  "Structural",
+  "Mechanical",
+  "Electrical",
+  "Plumbing",
+  "Multidisciplinary",
+  "Calculations & Reports",
+] as const;
 export type ProjectFilter = (typeof projectFilters)[number];
+
+/** Three or more disciplines in one package counts as multidisciplinary. */
+export const isMultidisciplinary = (p: Project) => p.disciplines.length >= 3;
 
 export function matchesFilter(p: Project, f: ProjectFilter) {
   if (f === "All") return true;
   if (f === "Residential" || f === "Commercial") return p.sectors.includes(f);
+  if (f === "Multidisciplinary") return isMultidisciplinary(p);
+  if (f === "Calculations & Reports") return (p.calcPages ?? 0) > 0;
   return p.disciplines.includes(f);
 }
 
 /** Only filters that have at least one matching project are shown. */
 export function availableFilters(list: Project[] = projects): ProjectFilter[] {
   return projectFilters.filter((f) => list.some((p) => matchesFilter(p, f)));
+}
+
+export function sheetTotals(list: Project[] = projects) {
+  return {
+    packageSheets: list.reduce((n, p) => n + p.packageSheets, 0),
+    displayed: list.reduce((n, p) => n + p.drawings.length, 0),
+    calcPages: list.reduce((n, p) => n + (p.calcPages ?? 0), 0),
+  };
 }
