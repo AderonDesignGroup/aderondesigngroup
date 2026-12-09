@@ -7,10 +7,10 @@ import { CtaBand } from "@/components/site/CtaBand";
 import { PageHero } from "@/components/site/PageHero";
 import { Reveal } from "@/components/site/Reveal";
 import { SectionHeading } from "@/components/site/SectionHeading";
-import { TeamCard } from "@/components/site/TeamCard";
+import { CapabilityGrid, FounderVisual } from "@/components/site/Capabilities";
 import { UsCoverageMap } from "@/components/site/UsCoverageMap";
 import { SITE, pageMeta } from "@/lib/site";
-import { founder, team } from "@/lib/team";
+import { founder } from "@/lib/team";
 
 export const Route = createFileRoute("/about")({
   head: () =>
@@ -119,7 +119,7 @@ function AboutPage() {
       <section className="section-y">
         <div className="container-site grid items-center gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
           <Reveal className="relative">
-            <img src={founder.photo} alt={`Portrait of ${founder.name}, ${founder.role}`} width={800} height={1000} loading="lazy" className="aspect-[4/5] w-full max-w-md object-cover object-top" />
+            <FounderVisual className="max-w-md" />
           </Reveal>
           <div>
             <SectionHeading eyebrow="Founder" title="Tommy" />
@@ -127,7 +127,7 @@ function AboutPage() {
             <p className="mt-6 text-base leading-relaxed text-muted-foreground sm:text-lg">{founder.bio}</p>
             <Button asChild variant="outline" className="mt-8">
               <Link to="/team">
-                Meet the team <ArrowRight />
+                Team & capabilities <ArrowRight />
               </Link>
             </Button>
           </div>
@@ -136,11 +136,9 @@ function AboutPage() {
 
       <section className="section-y surface-paper">
         <div className="container-site">
-          <SectionHeading eyebrow="Team preview" title="Specialists in every discipline." />
-          <div className="mt-10 grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
-            {team.slice(1, 5).map((m) => (
-              <TeamCard key={m.slug} member={m} compact />
-            ))}
+          <SectionHeading eyebrow="Capabilities" title="Disciplines we coordinate." />
+          <div className="mt-10">
+            <CapabilityGrid limit={4} />
           </div>
         </div>
       </section>

@@ -17,15 +17,12 @@ import { CtaBand } from "@/components/site/CtaBand";
 import { ProjectCard } from "@/components/site/ProjectCard";
 import { Reveal } from "@/components/site/Reveal";
 import { SectionHeading } from "@/components/site/SectionHeading";
-import { TeamCard } from "@/components/site/TeamCard";
-import { SampleNotice, TestimonialGrid } from "@/components/site/Testimonials";
+import { CapabilityGrid, companyValues } from "@/components/site/Capabilities";
 import { UsCoverageMap } from "@/components/site/UsCoverageMap";
 import { processSteps } from "@/lib/process";
 import { projects } from "@/lib/projects";
 import { getService } from "@/lib/services";
 import { SITE, pageMeta } from "@/lib/site";
-import { founder, team } from "@/lib/team";
-import { testimonials } from "@/lib/testimonials";
 
 const orgJsonLd = {
   "@context": "https://schema.org",
@@ -166,7 +163,7 @@ function Home() {
               className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-ink-foreground underline-offset-4 hover:text-royal-bright hover:underline"
             >
               <CalendarClock className="h-4 w-4 text-royal-bright" aria-hidden="true" />
-              Prefer to talk first? Book a Consultation
+              Prefer to talk first? Request a Consultation
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
             <p className="mt-10 font-mono text-xs uppercase tracking-[0.14em] text-ink-muted">
@@ -290,7 +287,7 @@ function Home() {
             <SectionHeading
               eyebrow="Featured Projects"
               title="Selected drawings from our portfolio."
-              intro="Sheets shown are cropped previews; client names, addresses and title-block details have been removed."
+              intro="Selected sheets from real drawing packages, grouped by project."
             />
             <Button asChild variant="outline" className="self-start lg:self-auto">
               <Link to="/projects">View all projects</Link>
@@ -330,42 +327,38 @@ function Home() {
         </div>
       </section>
 
-      {/* TEAM */}
+      {/* CAPABILITIES */}
       <section className="section-y surface-paper">
         <div className="container-site">
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
             <SectionHeading
-              eyebrow="Meet Our Team"
-              title="The people behind every detail."
-              intro="Led by founder Tommy, our team brings architectural, structural, civil, MEP and drafting work together."
+              eyebrow="Our Capabilities"
+              title="Led by our founder. Coordinated across disciplines."
+              intro="Founder Tommy coordinates architectural, civil, structural, MEP, CAD/BIM and permit drawing work through one point of contact."
             />
             <Button asChild variant="outline" className="self-start lg:self-auto">
-              <Link to="/team">Meet the full team</Link>
+              <Link to="/team">Our team &amp; capabilities</Link>
             </Button>
           </div>
-          <div className="mt-12 grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
-            {[founder, team[1], team[3], team[4]].flatMap((m) => (m ? [m] : [])).map((m, i) => (
-              <Reveal key={m.slug} delay={i * 70}>
-                <TeamCard member={m} compact />
-              </Reveal>
-            ))}
+          <div className="mt-12">
+            <CapabilityGrid limit={4} />
           </div>
         </div>
       </section>
 
-      {/* TESTIMONIALS */}
+      {/* VALUES */}
       <section className="section-y">
         <div className="container-site">
-          <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-            <SectionHeading eyebrow="Client Feedback" title="What Our Clients Say." />
-            <Button asChild variant="outline" className="self-start lg:self-auto">
-              <Link to="/testimonials">All testimonials</Link>
-            </Button>
-          </div>
-          <SampleNotice className="mt-8" />
-          <div className="mt-8">
-            <TestimonialGrid items={testimonials.slice(0, 3)} />
-          </div>
+          <SectionHeading eyebrow="Working with ADERON" title="What every client can expect." />
+          <ol className="mt-12 grid gap-px overflow-hidden border border-border bg-border sm:grid-cols-2 lg:grid-cols-3">
+            {companyValues.map(([t, d], i) => (
+              <Reveal key={t} as="li" delay={(i % 3) * 70} className="bg-card p-7">
+                <span className="font-mono text-xs text-royal">{String(i + 1).padStart(2, "0")}</span>
+                <h3 className="mt-4 text-lg font-bold text-foreground">{t}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{d}</p>
+              </Reveal>
+            ))}
+          </ol>
         </div>
       </section>
 

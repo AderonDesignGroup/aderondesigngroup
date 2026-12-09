@@ -7,65 +7,46 @@ import { Field, fieldCls } from "@/components/site/form-fields";
 import { PageHero } from "@/components/site/PageHero";
 import { Reveal } from "@/components/site/Reveal";
 import { SectionHeading } from "@/components/site/SectionHeading";
-import { SampleNotice, TestimonialGrid } from "@/components/site/Testimonials";
+import { companyValues } from "@/components/site/Capabilities";
 import { submitFeedback } from "@/lib/inquiry.functions";
 import { CLIENT_TYPES, feedbackSchema } from "@/lib/inquiry.schema";
 import { pageMeta } from "@/lib/site";
-import { testimonials } from "@/lib/testimonials";
 
 export const Route = createFileRoute("/testimonials")({
   head: () =>
     pageMeta({
-      title: "Testimonials",
+      title: "Why Clients Choose ADERON",
       description:
-        "Client feedback for ADERON Design Group, and a form for homeowners, contractors, architects, developers and builders to share their experience.",
+        "How ADERON Design Group works: technical coordination, project-specific design support, clear communication, organized documentation and client collaboration.",
       path: "/testimonials",
     }),
   component: TestimonialsPage,
 });
 
-const experience: [string, string][] = [
-  ["Clear project scope", "A written quotation that sets out the sheets, disciplines and deliverables included before any work begins."],
-  ["Organized communication", "One point of contact who knows your project, with regular updates and prompt answers to your questions."],
-  ["Coordinated drawing preparation", "Architectural, structural and MEP sheets checked against each other so the set tells one consistent story."],
-  ["Attention to technical details", "Dimensions, notes, schedules and details reviewed for clarity, so builders and reviewers can follow the intent."],
-  ["Professional document delivery", "Organized, print-ready PDF sets with consistent title blocks, sheet numbering and drawing standards."],
-  ["Revision support within scope", "Plan-review comments and agreed revisions addressed promptly, within the scope set out in your quotation."],
-];
 
 function TestimonialsPage() {
   return (
     <>
       <PageHero
-        eyebrow="Testimonials"
-        title="What Our Clients Say."
+        eyebrow="Why ADERON"
+        title="How We Work With Our Clients."
         intro="Clear scope, organized communication and coordinated drawings — the experience we aim to give every homeowner, builder, contractor, architect and developer."
-        crumbs={[{ label: "Testimonials" }]}
+        crumbs={[{ label: "Why ADERON" }]}
       >
         <Button asChild variant="hero" size="lg">
           <a href="#share">Share Your Experience</a>
         </Button>
       </PageHero>
 
-      <section className="section-y">
-        <div className="container-site">
-          <SectionHeading eyebrow="Client feedback" title="How clients describe working with us." />
-          <SampleNotice className="mt-8" />
-          <div className="mt-8">
-            <TestimonialGrid items={testimonials} />
-          </div>
-        </div>
-      </section>
-
       <section className="section-y surface-paper blueprint-grid">
         <div className="container-site">
           <SectionHeading
             eyebrow="What to expect"
-            title="The ADERON Client Experience"
+            title="What you can expect from us"
             intro="Whether you're a homeowner planning a renovation or a contractor preparing a permit submission, every project follows the same standard."
           />
           <ol className="mt-12 grid gap-px overflow-hidden border border-border bg-border sm:grid-cols-2 lg:grid-cols-3">
-            {experience.map(([title, text], i) => (
+            {companyValues.map(([title, text], i) => (
               <Reveal key={title} as="li" delay={(i % 3) * 70} className="flex flex-col bg-card p-7 sm:p-8">
                 <span className="font-mono text-xs text-royal">{String(i + 1).padStart(2, "0")}</span>
                 <h3 className="mt-4 text-lg font-bold text-foreground">{title}</h3>
@@ -73,9 +54,6 @@ function TestimonialsPage() {
               </Reveal>
             ))}
           </ol>
-          <p className="mt-8 max-w-2xl text-sm text-muted-foreground">
-            Approved feedback from real clients will replace the sample testimonials above as it is received.
-          </p>
         </div>
       </section>
 

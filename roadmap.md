@@ -1,14 +1,16 @@
 # ADERON website roadmap
 
 ## Current improvement request
-- [ ] Correct public email and preserve branding
-- [ ] Replace fictional team with capabilities; genuine founder photo needed if absent
-- [ ] Replace fabricated testimonials with company values
-- [ ] Replace assumed calendar availability with stored consultation requests
-- [ ] Inspect every accessible PDF, verify restrictions, group drawings and accurate counts
-- [ ] Improve portfolio discipline filters and drawing presentation
-- [ ] Test inquiries, navigation, mobile layouts, filters and viewer
-- [ ] Detailed completion report with inspected/excluded files and counts
+- [x] Correct public email and preserve branding
+- [x] Replace fictional team with capabilities; genuine founder photo needed if absent
+- [x] Replace fabricated testimonials with company values
+- [x] Replace assumed calendar availability with stored consultation requests
+- [x] Inspect every accessible PDF, verify restrictions, group drawings and accurate counts
+- [x] Improve portfolio discipline filters and drawing presentation
+- [x] Test inquiries, navigation, mobile layouts, filters and viewer
+- [x] Fix production build imports (TeamCard, Testimonials)
+- [x] Self-host CDN images in public/images for GitHub Pages
+- [x] Detailed completion report with inspected/excluded files and counts
 
 - [x] Design system, logo, favicon, shared layout
 - [x] Home, Services (+4 service pages, permit support), About, Team, Process, FAQ
@@ -24,5 +26,4 @@
 - [x] Sitemap + robots
 - [x] AGENTS.md, tests, security scan, browser QA at 360/390/768/1024/1440
 - [ ] Owner email notifications for new inquiries — blocked: needs an email sender domain set up
-- [ ] Confirm team presentation (illustrative labels or not) — waiting on user
-- [ ] Confirm booking hours/time zone — waiting on user
+- [ ] Tommy's genuine photograph — waiting on user

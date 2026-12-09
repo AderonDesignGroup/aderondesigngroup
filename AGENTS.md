@@ -34,6 +34,7 @@ use the editor.
 - Site content (projects, services, team, process, FAQ) lives as typed data in `src/lib/*.ts`; pages render from it — edit data, not page markup, to change content.
 - Public form writes (inquiries, feedback) go through `src/lib/inquiry.functions.ts` server functions using the admin client loaded inside handlers; tables have RLS with no public policies, so the browser never writes directly.
 - Inquiry uploads use a server-issued signed upload URL into the private `project-uploads` bucket; validation rules live in `src/lib/inquiry.schema.ts`, shared by browser and server.
-- Consultation booking reads free/busy and creates events with Meet links on the owner's Google Calendar via the connector gateway (`src/lib/booking.functions.ts`); slot rules live in `src/lib/booking.ts` and the server re-checks availability before booking.
+- Consultation requests reuse the stored inquiry workflow (`/book` preselects "Consultation Request"); the Google Calendar booking code in `src/lib/booking*.ts` is unused until availability rules are confirmed.
 - Absolute URLs (canonical, og:image, sitemap) use `SITE_ORIGIN` in `src/lib/site.ts`; update it when a custom domain is connected.
-- Portfolio drawings are pre-cropped images (title blocks, seals, client details removed) served as lovable-assets pointers; never publish raw uploaded PDFs.
+- Site images are self-hosted in `public/images/` (for GitHub Pages); `.asset.json` pointers keep metadata but their `url` points to `/images/...`. Publish selected drawing previews only, never raw uploaded PDFs, and never alter original title blocks or drawing content.
+- Portfolio sheet counts come from `packageSheets`/`calcPages` in `src/lib/projects.ts`; never infer package size from displayed previews.

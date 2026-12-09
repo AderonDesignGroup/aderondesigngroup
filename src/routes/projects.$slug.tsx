@@ -165,8 +165,8 @@ function ProjectPage() {
                 <DrawingGallery key={tab} drawings={shown} projectTitle={project.title} />
               </div>
               <p className="mt-4 text-xs text-muted-foreground">
-                Previews are cropped; client details, title blocks and seals are removed. Shown for portfolio purposes
-                only — not for construction.
+                Showing {project.drawings.length} of {project.packageSheets} sheets in the original package. Shown for
+                portfolio purposes only — not for construction.
               </p>
             </div>
           </div>
@@ -182,8 +182,22 @@ function ProjectPage() {
                   </div>
                 ))}
                 <div className="px-5 py-3.5">
-                  <dt className="text-xs text-muted-foreground">Sheets previewed</dt>
+                  <dt className="text-xs text-muted-foreground">Sheets in original package</dt>
+                  <dd className="mt-0.5 text-sm font-semibold text-foreground">{project.packageSheets}</dd>
+                </div>
+                <div className="px-5 py-3.5">
+                  <dt className="text-xs text-muted-foreground">Sheets displayed</dt>
                   <dd className="mt-0.5 text-sm font-semibold text-foreground">{project.drawings.length}</dd>
+                </div>
+                {project.calcPages ? (
+                  <div className="px-5 py-3.5">
+                    <dt className="text-xs text-muted-foreground">Supporting calculations</dt>
+                    <dd className="mt-0.5 text-sm font-semibold text-foreground">{project.calcPages} pages (not displayed)</dd>
+                  </div>
+                ) : null}
+                <div className="px-5 py-3.5">
+                  <dt className="text-xs text-muted-foreground">Disciplines</dt>
+                  <dd className="mt-0.5 text-sm font-semibold text-foreground">{project.disciplines.join(", ")}</dd>
                 </div>
               </dl>
               <div className="border-t border-border p-5">

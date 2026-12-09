@@ -36,6 +36,10 @@ export function ProjectCard({ project }: { project: Project }) {
         <h3 className="mt-4 text-xl font-bold leading-snug text-foreground">{project.title}</h3>
         {project.location && <p className="mt-1 font-mono text-xs text-muted-foreground">{project.location}</p>}
         <p className="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">{project.summary}</p>
+        <p className="mt-4 font-mono text-[0.7rem] uppercase tracking-[0.1em] text-muted-foreground">
+          {project.drawings.length} of {project.packageSheets} sheets shown
+          {project.calcPages ? ` · ${project.calcPages}-page calculations` : ""}
+        </p>
         <Link
           to="/projects/$slug"
           params={{ slug: project.slug }}

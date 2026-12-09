@@ -6,7 +6,7 @@ import { CtaBand } from "@/components/site/CtaBand";
 import { PageHero } from "@/components/site/PageHero";
 import { ProjectCard } from "@/components/site/ProjectCard";
 import { Reveal } from "@/components/site/Reveal";
-import { availableFilters, matchesFilter, projects, type ProjectFilter } from "@/lib/projects";
+import { availableFilters, matchesFilter, projects, sheetTotals, type ProjectFilter } from "@/lib/projects";
 import { pageMeta } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
@@ -15,7 +15,7 @@ export const Route = createFileRoute("/projects/")({
     pageMeta({
       title: "Projects & Engineering Portfolio",
       description:
-        "Selected architectural and structural drawing packages by ADERON Design Group — permit sets, steel carports, solar canopies, wall modifications, decks and pergolas.",
+        "Architectural, structural, electrical and plumbing drawing packages by ADERON Design Group — permit sets, an ADU, steel carports, solar canopies, decks and pergolas.",
       path: "/projects",
     }),
   component: ProjectsPage,
@@ -26,24 +26,25 @@ function ProjectsPage() {
   const [filter, setFilter] = useState<ProjectFilter>("All");
   const list = useMemo(() => projects.filter((p) => matchesFilter(p, filter)), [filter]);
   const spotlight = projects[0]!;
-  const totalSheets = projects.reduce((n, p) => n + p.drawings.length, 0);
+  const totals = sheetTotals();
 
   return (
     <>
       <PageHero
         eyebrow="Projects / Portfolio"
         title="Drawings that show how we work."
-        intro="A selection of drawing packages from our portfolio. Previews are cropped to remove client names, addresses, title blocks and seals."
+        intro="Selected sheets from real drawing packages, grouped by project and filterable by discipline. Only part of each package is displayed."
         crumbs={[{ label: "Projects" }]}
       />
 
       {/* Stats */}
       <section className="border-b border-border">
-        <div className="container-site grid grid-cols-3 divide-x divide-border">
+        <div className="container-site grid grid-cols-2 divide-x sm:grid-cols-4 divide-border">
           {[
             { icon: Layers, v: projects.length, l: "Projects" },
-            { icon: FileText, v: totalSheets, l: "Sheets previewed" },
-            { icon: MapPin, v: "US", l: "Nationwide inquiries" },
+            { icon: FileText, v: totals.packageSheets, l: "Sheets in original packages" },
+            { icon: FileText, v: totals.displayed, l: "Sheets displayed" },
+            { icon: MapPin, v: totals.calcPages, l: "Calculation pages (not shown)" },
           ].map(({ icon: Icon, v, l }) => (
             <div key={l} className="flex flex-col items-start gap-1 px-3 py-6 first:pl-0 sm:flex-row sm:items-center sm:gap-4 sm:px-8">
               <Icon className="h-5 w-5 text-royal" aria-hidden="true" />
